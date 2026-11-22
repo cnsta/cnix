@@ -28,5 +28,20 @@ in {
     fi
   '';
 
+  # TEMPORARY diagnostic: find out what turns Caps Lock on across lid-close suspend.
+  # Logs ONLY Caps Lock key events and Caps LED changes from the built-in keyboard
+  # (no other keys, so nothing typed ends up in the journal). Remove once diagnosed.
+  # Read with: journalctl -u caps-watch
+  systemd.services.caps-watch = {
+    description = "Log Caps Lock key/LED events on the built-in keyboard";
+    wantedBy = ["multi-user.target"];
+    path = [pkgs.evtest pkgs.coreutils pkgs.gnugrep];
+    script = ''
+      stdbuf -oL evtest /dev/input/by-path/platform-i8042-serio-0-event-kbd \
+        | grep --line-buffered -E 'KEY_CAPSLOCK|LED_CAPSL'
+    '';
+    serviceConfig.Restart = "always";
+  };
+
   system.stateVersion = lib.mkDefault "26.05";
 }
