@@ -26,22 +26,18 @@ in {
       sleep 0.5
       echo -n i2c-GXTP5140:00 > $d/bind
     fi
-  '';
 
-  # TEMPORARY diagnostic: find out what turns Caps Lock on across lid-close suspend.
-  # Logs ONLY Caps Lock key events and Caps LED changes from the built-in keyboard
-  # (no other keys, so nothing typed ends up in the journal). Remove once diagnosed.
-  # Read with: journalctl -u caps-watch
-  systemd.services.caps-watch = {
-    description = "Log Caps Lock key/LED events on the built-in keyboard";
-    wantedBy = ["multi-user.target"];
-    path = [pkgs.evtest pkgs.coreutils pkgs.gnugrep];
-    script = ''
-      stdbuf -oL evtest /dev/input/by-path/platform-i8042-serio-0-event-kbd \
-        | grep --line-buffered -E 'KEY_CAPSLOCK|LED_CAPSL'
-    '';
-    serviceConfig.Restart = "always";
-  };
+    # S3 resume leaves the Caps LED lit while the kernel think caps is off,
+    # so the first Caps press "does nothing". Write the opposite then the real value to force the
+    # kernel to push its actual state to the keyboard (a same-value write is dropped as a no-op).
+    led=/sys/class/leds/input0::capslock/brightness
+    if [ -w $led ]; then
+      sleep 1
+      b=$(cat $led)
+      echo $((1 - b)) > $led
+      echo $b > $led
+    fi
+  '';
 
   system.stateVersion = lib.mkDefault "26.05";
 }
