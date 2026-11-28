@@ -14,15 +14,10 @@ in {
   "vaultwardenEnvironment.age".publicKeys = sobotka;
   "cloudflareFirewallApiKey.age".publicKeys = sobotka;
   "vaultwardenCloudflared.age".publicKeys = sobotka;
-  "cloudflareDnsApiToken.age".publicKeys = sobotka;
-  "cloudflareDnsCredentials.age".publicKeys = sobotka;
-  "wgCredentials.age".publicKeys = sobotka;
-  "wgSobotkaPrivateKey.age".publicKeys = sobotka;
   "gluetunQbtEnvironment.age".publicKeys = sobotka;
   "gluetunSlskdEnvironment.age".publicKeys = sobotka;
   "gluetunDispatcharrEnvironment.age".publicKeys = sobotka;
   "gluetunArrEnvironment.age".publicKeys = sobotka;
-  "gluetunSearxngEnvironment.age".publicKeys = sobotka;
   "sobotkaPihole.age".publicKeys = sobotka;
   "slskd.age".publicKeys = sobotka;
   "wwwCloudflared.age".publicKeys = sobotka;
@@ -35,7 +30,6 @@ in {
   "autheliaPostgres.age".publicKeys = sobotka;
   "autheliaOidcHmac.age".publicKeys = sobotka;
   "autheliaOidcIssuerPem.age".publicKeys = sobotka;
-  "mailRedisPw.age".publicKeys = sobotka;
   "mailRspamdCtrlPw.age".publicKeys = sobotka;
   "immichOidcSecret.age".publicKeys = sobotka;
   "forgejoCloudflared.age".publicKeys = sobotka;
@@ -62,14 +56,12 @@ in {
   "glanceEnvironment.age".publicKeys = sobotka;
   "speedtestEnvironment.age".publicKeys = sobotka;
   "dispatcharrEnvironment.age".publicKeys = sobotka;
-  "dispatcharrCloudflared.age".publicKeys = sobotka;
   "aurralEnvironment.age".publicKeys = sobotka;
 
   # kima-specific
   "ntfyClientToken.age".publicKeys = kima;
 
   # ziggy-specific
-  "cloudflareDnsCredentialsZiggy.age".publicKeys = ziggy;
   "ziggyPihole.age".publicKeys = ziggy;
   "hsPreauth.age".publicKeys = sobotka;
 
