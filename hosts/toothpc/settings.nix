@@ -1,4 +1,4 @@
-{
+{pkgs, ...}: {
   cnix.settings = {
     accounts = {
       username = "toothpick";
@@ -58,6 +58,16 @@
       yubikey = {
         manager.enable = true;
         touch-detector.enable = true;
+      };
+      libinput.enable = true;
+      litecrazy = {
+        enable = false;
+        service = {
+          enable = true;
+          browser = pkgs.chromium;
+          batteryInterval = 180;
+          lowBatteryThreshold = 20;
+        };
       };
       pcscd.enable = true;
       utils.enable = true;
