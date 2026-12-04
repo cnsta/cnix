@@ -51,6 +51,7 @@ in {
         enable = true;
         primary = true;
       };
+      luciole = en "k";
       lutris = en "k";
       chromium = en "kt";
       direnv = en "kbt";

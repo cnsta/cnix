@@ -105,6 +105,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    luciole.url = "github:noctalia-dev/luciole";
+
     # Custom
     cnixpost = {
       url = "git+https://git.cnst.dev/cnst/cnixpost.git";

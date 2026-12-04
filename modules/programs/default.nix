@@ -15,6 +15,7 @@
     ./gimp
     ./inkscape
     ./lact
+    ./luciole
     ./lutris
     ./microfetch
     ./nvf
