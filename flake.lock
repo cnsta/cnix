@@ -579,11 +579,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1796468806,
-        "narHash": "sha256-8HxqdrDX/oxaTAIvS2nMeE1lj+hKbjY+EMc43EaFT6o=",
+        "lastModified": 1796545323,
+        "narHash": "sha256-bFVoJ6lMIiyVxm1YOwx/uBNFz6ajIt8Y1kTKsrqxg9w=",
         "ref": "refs/heads/main",
-        "rev": "023e60b422ec9eda87869109aa190d9fc611923b",
-        "revCount": 383,
+        "rev": "9a6468663622d69f80e73ffaba17bc4065c9cf25",
+        "revCount": 388,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/delta.git"
       },

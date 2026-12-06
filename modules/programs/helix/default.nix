@@ -157,6 +157,32 @@
       t = "goto_definition"
       w = "trim_selections"
 
+      [keys.normal."ö"]
+      g = "goto_prev_change"
+      G = "goto_first_change"
+      d = "goto_prev_diag"
+      D = "goto_first_diag"
+      f = "goto_prev_function"
+      t = "goto_prev_class"
+      a = "goto_prev_parameter"
+      c = "goto_prev_comment"
+      T = "goto_prev_test"
+      p = "goto_prev_paragraph"
+      space = "add_newline_above"
+
+      [keys.normal."ä"]
+      g = "goto_next_change"
+      G = "goto_last_change"
+      d = "goto_next_diag"
+      D = "goto_last_diag"
+      f = "goto_next_function"
+      t = "goto_next_class"
+      a = "goto_next_parameter"
+      c = "goto_next_comment"
+      T = "goto_next_test"
+      p = "goto_next_paragraph"
+      space = "add_newline_below"
+
       [keys.select]
       P = ["paste_clipboard_before"]
       Y = ["extend_to_line_bounds", "yank_main_selection_to_clipboard", "goto_line_start", "collapse_selection", "normal_mode"]
