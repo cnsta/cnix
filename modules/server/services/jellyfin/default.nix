@@ -42,6 +42,7 @@ in {
         extraOptions = [
           "--device=/dev/dri/renderD129"
           "--network=host"
+          "--mount=type=tmpfs,destination=/transcode,tmpfs-size=12g,tmpfs-mode=1777"
         ];
         environmentFiles = [config.age.secrets.jellyfinEnvironment.path];
         environment = {
