@@ -31,11 +31,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796382125,
-        "narHash": "sha256-KlFf/5vMPDLrROufI0mX3APnNoGn1RPnYK88TxR03Fo=",
+        "lastModified": 1796814826,
+        "narHash": "sha256-mfsaatHFhVIgub33lMXKajYBZvp5piEswZss9QcygFs=",
         "owner": "MalpenZibo",
         "repo": "ashell",
-        "rev": "0c471d32b681caabbccffd90a0e0cf173fc45490",
+        "rev": "aaa7d74956726fe0e8e66253447011e4dd612379",
         "type": "github"
       },
       "original": {
@@ -52,11 +52,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796552153,
-        "narHash": "sha256-rykfaCbtKK0KQQ6GtblmKfB40gndjw+S69NRiMX07ZA=",
+        "lastModified": 1796850461,
+        "narHash": "sha256-yv9UqdOn4n2UHg78QRse5+3YmfOIxvcY3aNpKCgcJzc=",
         "ref": "refs/heads/main",
-        "rev": "64683a53de057f65fd28864aea8800c5d357a4ae",
-        "revCount": 65,
+        "rev": "bcd9f89fdd4bed2da0f23bd08427029b110fc47f",
+        "revCount": 66,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/byt.git"
       },
@@ -394,11 +394,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796659607,
-        "narHash": "sha256-TAhmg/WiFJJkyuunS8+KojiuU+8foAXAk9gMB3jIrBA=",
+        "lastModified": 1796827797,
+        "narHash": "sha256-Eox6zT/teWsDQYc7+MM3zpe4cbjls+3ZE/vz16uT9JA=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "c77b56544f083f783dc72e7fe204a988965cea3e",
+        "rev": "f02755f633944f263e6a03459148739c6f36872f",
         "type": "github"
       },
       "original": {
@@ -460,11 +460,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1796659587,
-        "narHash": "sha256-VVA268iUzTBgyc5dWxHnr/Zl02/BUdszY+5Vly0x7uo=",
+        "lastModified": 1796849782,
+        "narHash": "sha256-is95U6ywVdoX0CptKUjQcCIsCgrbzuLRrqxmuFj32LA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5be3f4eaa961bca757c50da396a8015d23ea89f7",
+        "rev": "d0118c101e80ee632f2ae74195ac4de953347890",
         "type": "github"
       },
       "original": {
@@ -489,11 +489,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
         "type": "github"
       },
       "original": {
@@ -512,11 +512,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796224063,
-        "narHash": "sha256-2+JsZxR3GzRDrThGKZOyG+LMeAfH0stib7RLyY8xbZ0=",
+        "lastModified": 1796823498,
+        "narHash": "sha256-cWMHDReQQvHZ5dGXxO9rTMpoik6b1Kaeuqo7g1CYcws=",
         "owner": "notashelf",
         "repo": "nvf",
-        "rev": "9dc5dde27c3b41162f0762d6ad216e611c323379",
+        "rev": "00f737237fc93ad08225c7b0f7ac9a44eced8f0c",
         "type": "github"
       },
       "original": {
@@ -690,11 +690,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796642130,
-        "narHash": "sha256-xqmqQpn59SI0rEhMilFce3E66eqO1F4sJ2bLVlA5X0I=",
+        "lastModified": 1796826847,
+        "narHash": "sha256-YDaJSc5ZB3oIet8ib5qS0VUgVzPXY9R96CQ+pA+VtP0=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "d1fd66043cfadc7c1ab50a42772ca4db7a4aa2c0",
+        "rev": "0e754f122e4ba67a11066ca5e6c469e421a083cc",
         "type": "github"
       },
       "original": {
@@ -782,11 +782,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
         "type": "github"
       },
       "original": {
