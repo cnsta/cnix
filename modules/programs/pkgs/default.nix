@@ -136,7 +136,7 @@
     tutanota-desktop
   ];
   server = with pkgs; [
-    nvtopPackages.intel
+    nvtop
     zfstools
     beets
   ];
