@@ -356,11 +356,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796920738,
-        "narHash": "sha256-y8Qi38mUpQJ/+ejcSL45p65gKG9jDenJT8ZljdzieqE=",
+        "lastModified": 1796922696,
+        "narHash": "sha256-ZOUNrC2cJ9zry3VEeyolIGly7tWz+hXq96ePANZj+fI=",
         "ref": "refs/heads/main",
-        "rev": "c138e12b609a18a3699071289e67b0148afba44d",
-        "revCount": 114,
+        "rev": "22a52192539d6f3faf7d821fa14f0a759851f03b",
+        "revCount": 115,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/levee.git"
       },
@@ -460,11 +460,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1796920521,
-        "narHash": "sha256-0u4SkkVJzv3Pu09NhuVAU92e+AfJxgkAwoWC92S0rnQ=",
+        "lastModified": 1797019274,
+        "narHash": "sha256-uE05nfHUQxlNU4ImEJUFcudkMOemj+IEk45CCqyu7UA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "736f931797a4fc5a340979c80306c48dfe586743",
+        "rev": "b12de79c64c80c01b0c2c812a8b14b13d3518559",
         "type": "github"
       },
       "original": {
@@ -489,11 +489,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
@@ -512,11 +512,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796906548,
-        "narHash": "sha256-MFhyOkyKsMDJB/R8HGPnO3YtQ8S/iitOrsjGEmTGg+k=",
+        "lastModified": 1796960008,
+        "narHash": "sha256-Y99rNhgGBN58JDW/8FNzTKUqvN5pKpHbyJQJMyA3f1Y=",
         "owner": "notashelf",
         "repo": "nvf",
-        "rev": "df3750964626e6ff51ccf990cad4999cbf45de36",
+        "rev": "d12579292f2e25b0ba79a6eba3affb2908f27452",
         "type": "github"
       },
       "original": {
@@ -579,11 +579,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1796921166,
-        "narHash": "sha256-Rz6VcRv0qQXXY0IwkBumZh8iKPZZ4qgY8RxPBB2Qy7c=",
+        "lastModified": 1796922785,
+        "narHash": "sha256-uG/rkQOlQHTnTzKDqGvf5MGyNBKTPjiU0sVnKUSyutQ=",
         "ref": "refs/heads/main",
-        "rev": "66d2b40cab2a439d0c17f7935c9b86238728b851",
-        "revCount": 390,
+        "rev": "626c3acff3cd75a914edef540f3891e6f7283080",
+        "revCount": 391,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/delta.git"
       },
@@ -690,11 +690,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796920792,
-        "narHash": "sha256-wDDXfhfm9ncWX2BpKq/OIiEDOtO59VcBGVnmJNZJJMQ=",
+        "lastModified": 1797011676,
+        "narHash": "sha256-KXEAssYuJ2WRdhxEYNBnWWFpcAk7MFJwJxNb5y35FHc=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "33323a2a71411c41414a6cd8e761ec76e436a2cc",
+        "rev": "50e7fb59e4cb12a3371e42eebfb392fe9ffc963d",
         "type": "github"
       },
       "original": {
@@ -803,11 +803,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796912604,
-        "narHash": "sha256-gynJGCs4lnjbCPnFVV9POZAI87OgrDElg3rI4C6H7zg=",
+        "lastModified": 1796990267,
+        "narHash": "sha256-YPPOTs4FocTMPLta/IAMNIKxwPGHg2TJ+ebWK+jJGnA=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "5232fa8576de46590d681a7ade3e4c9140b7b136",
+        "rev": "3185a61674133a307b2516f6293dde4d3a91ccd2",
         "type": "github"
       },
       "original": {
