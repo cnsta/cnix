@@ -147,6 +147,14 @@
       port = 5000;
     };
 
+    docs = {
+      hosts = "s";
+      enable = true;
+      subdomain = "docs";
+      exposure = "tunnel";
+      port = 8284;
+    };
+
     # media
     aurral = {
       hosts = "s";

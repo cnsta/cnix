@@ -4,6 +4,7 @@
     ./aurral
     ./authelia
     ./dispatcharr
+    ./docs
     ./flaresolverr
     ./fluxer
     ./harmonia
