@@ -27,10 +27,9 @@
 
   frontendToolchain = with pkgs; [
     intelephense
-    # typescript-language-server
+    typescript-language-server
     vscode-langservers-extracted
     kdePackages.qtdeclarative
-    deno
   ];
 
   languageServers = with pkgs; [
@@ -47,6 +46,7 @@
   formatters = with pkgs; [
     alejandra
     prettier
+    rumdl
     shfmt
     stylua
     zig
@@ -247,8 +247,8 @@
       name = "json"
 
       [language.formatter]
-      args = ["fmt", "-", "--ext", "json"]
-      command = "/run/current-system/sw/bin/deno"
+      args = ["--parser", "json"]
+      command = "/run/current-system/sw/bin/prettier"
 
       [[language]]
       auto-format = false
@@ -260,8 +260,8 @@
       name = "markdown"
 
       [language.formatter]
-      args = ["fmt", "-", "--ext", "md"]
-      command = "/run/current-system/sw/bin/deno"
+      args = ["fmt", "-", "--quiet", "--config", "MD013.reflow=true"]
+      command = "/run/current-system/sw/bin/rumdl"
 
       [[language]]
       auto-format = true
@@ -348,42 +348,6 @@
 
       [language-server.clangd.clangd]
       fallbackFlags = ["-std=c++2b"]
-
-      [language-server.deno-lsp]
-      args = ["lsp"]
-      command = "/run/current-system/sw/bin/deno"
-
-      [language-server.deno-lsp.config.deno]
-      enable = true
-      lint = true
-      unstable = true
-
-      [language-server.deno-lsp.config.deno.inlayHints.enumMemberValues]
-      enabled = true
-
-      [language-server.deno-lsp.config.deno.inlayHints.functionLikeReturnTypes]
-      enabled = true
-
-      [language-server.deno-lsp.config.deno.inlayHints.parameterNames]
-      enabled = "all"
-
-      [language-server.deno-lsp.config.deno.inlayHints.parameterTypes]
-      enabled = true
-
-      [language-server.deno-lsp.config.deno.inlayHints.propertyDeclarationTypes]
-      enabled = true
-
-      [language-server.deno-lsp.config.deno.inlayHints.variableTypes]
-      enabled = true
-
-      [language-server.deno-lsp.config.deno.suggest]
-      completeFunctionCalls = false
-
-      [language-server.deno-lsp.config.deno.suggest.imports.hosts]
-      "https://deno.land" = true
-
-      [language-server.deno-lsp.environment]
-      NO_COLOR = "1"
 
       [language-server.fish-lsp]
       args = ["start"]
@@ -476,7 +440,7 @@ in {
     enable = mkEnableOption "the Helix editor";
     languages.enable = mkEnableOption "Helix language servers and formatters";
     rust.enable = mkEnableOption "the Rust toolchain (rust-analyzer, rust-src)";
-    frontend.enable = mkEnableOption "the frontend toolchain (TS, PHP, QML, Deno)";
+    frontend.enable = mkEnableOption "the frontend toolchain (TS, PHP, QML)";
   };
 
   config = mkIf cfg.enable (mkMerge [
