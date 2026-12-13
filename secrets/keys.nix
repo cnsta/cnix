@@ -8,6 +8,9 @@ let
   keyset = host: let
     u = hostsDir + "/${host}/id_ed25519.pub";
     h = hostsDir + "/${host}/ssh_host_ed25519_key.pub";
+    # post-quantum age host key (age1pq1…): agenix recipient, decrypted at
+    # activation with /var/lib/agenix/host.key
+    a = hostsDir + "/${host}/age_host.pub";
   in
     (
       if builtins.pathExists u
@@ -17,6 +20,11 @@ let
     // (
       if builtins.pathExists h
       then {host = read h;}
+      else {}
+    )
+    // (
+      if builtins.pathExists a
+      then {ageHost = read a;}
       else {}
     );
 in
