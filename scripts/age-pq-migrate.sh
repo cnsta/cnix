@@ -11,18 +11,22 @@
 # MIGRATE_HOSTS that can (the old user keys are per host). Plaintext lives only
 # in a 0700 dir under $XDG_RUNTIME_DIR (tmpfs), removed on exit. Files that are
 # already post-quantum are skipped, so it is safe to re-run.
+#
+# ADMIN_KEY = the PQ identity for the round-trip check; it must be a recipient.
+# toothpc (own key, on toothpc):
+#   ADMIN_KEY=~/.config/age/key.txt MIGRATE_HOSTS= bash scripts/age-pq-migrate.sh toothpcSmbCredentials.age
 set -euo pipefail
 umask 077
 
 ADMIN_KEY=${ADMIN_KEY:-$HOME/.config/age/admin.key}
-read -r -a HOSTS <<<"${MIGRATE_HOSTS:-sobotka ziggy}"
+read -r -a HOSTS <<<"${MIGRATE_HOSTS-sobotka ziggy}" # set empty: local decrypt only
 
 die() {
   printf 'error: %s\n' "$*" >&2; exit 1
 }
 
 [[ -f secrets/agenix-rules.nix ]] || die "run from the nix-config root"
-[[ -r $ADMIN_KEY ]] || die "admin key $ADMIN_KEY not readable"
+[[ -r $ADMIN_KEY ]] || die "identity $ADMIN_KEY not readable (set ADMIN_KEY)"
 for b in age age-inspect jq nix ssh; do
   command -v "$b" >/dev/null || die "$b not in PATH"
 done
@@ -37,7 +41,7 @@ else
   # .age files the rules don't mention are left alone; say so
   for f in *.age; do
     jq -e --arg f "$f" 'has($f)' <<<"$rules" >/dev/null ||
-      printf 'note: %s is not in agenix-rules.nix, skipped\n' "$f" >&2
+      printf 'note: %s not in the rules (host without age_host.pub yet?), skipped\n' "$f" >&2
   done
 fi
 

@@ -11,6 +11,7 @@ let
     # post-quantum age host key (age1pq1…): agenix recipient, decrypted at
     # activation with /var/lib/agenix/host.key
     a = hostsDir + "/${host}/age_host.pub";
+    b = hostsDir + "/${host}/age_user.pub";
   in
     (
       if builtins.pathExists u
@@ -25,6 +26,11 @@ let
     // (
       if builtins.pathExists a
       then {ageHost = read a;}
+      else {}
+    )
+    // (
+      if builtins.pathExists b
+      then {ageUser = read b;}
       else {}
     );
 in

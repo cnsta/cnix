@@ -3,10 +3,21 @@ let
   read = p: builtins.replaceStrings ["\n"] [""] (builtins.readFile p);
 
   admin = read ./admin.pub;
-  forHost = h:
-    if keys ? ${h} && keys.${h} ? ageHost
-    then [keys.${h}.ageHost]
-    else throw "agenix-rules: missing hosts/${h}/age_host.pub";
+  # host key + optional user key (hosts/<h>/age_user.pub, for someone who edits
+  # that host's secrets with their own key). No host key yet -> null, and the
+  # entry is held back below until hosts/<h>/age_host.pub exists.
+  forHost = h: let
+    k = keys.${h} or {};
+  in
+    if k ? ageHost
+    then
+      [k.ageHost]
+      ++ (
+        if k ? ageUser
+        then [k.ageUser]
+        else []
+      )
+    else [null];
 
   kima = forHost "kima";
   bunk = forHost "bunk";
@@ -15,9 +26,10 @@ let
   toothpc = forHost "toothpc";
 
   all = kima ++ bunk ++ sobotka ++ ziggy ++ toothpc;
-in
-  # every secret: admin + the consuming hosts
-  builtins.mapAttrs (_: r: r // {publicKeys = [admin] ++ r.publicKeys;}) {
+  ready = r: builtins.all builtins.isString r.publicKeys;
+  pending = builtins.filter (n: !ready rules.${n}) (builtins.attrNames rules);
+
+  rules = {
     # sobotka-specific
     "vaultwardenEnvironment.age".publicKeys = sobotka;
     "cloudflareFirewallApiKey.age".publicKeys = sobotka;
@@ -79,4 +91,7 @@ in
 
     # toothpc-specific
     "toothpcSmbCredentials.age".publicKeys = toothpc;
-  }
+  };
+in
+  builtins.mapAttrs (_: r: r // {publicKeys = [admin] ++ r.publicKeys;})
+  (removeAttrs rules pending)
