@@ -40,7 +40,7 @@ in {
           "/mnt/data/media/films:/films:ro"
         ];
         extraOptions = [
-          "--device=/dev/dri/renderD129"
+          "--device=/dev/dri/renderD128"
           "--network=host"
           "--mount=type=tmpfs,destination=/transcode,tmpfs-size=12g,tmpfs-mode=1777"
         ];

@@ -59,8 +59,8 @@ in {
         dependsOn = [unit];
         extraOptions = ["--network=container:${unit}"];
         devices = [
-          "/dev/dri/card1:/dev/dri/card1"
-          "/dev/dri/renderD129:/dev/dri/renderD129"
+          "/dev/dri/card0:/dev/dri/card0"
+          "/dev/dri/renderD128:/dev/dri/renderD128"
         ];
         volumes = sharedVolumes;
       };

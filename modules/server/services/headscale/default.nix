@@ -191,6 +191,8 @@ in {
       extraOptions = ["--network=host"];
     };
 
+    cnix.server.infra.dnsWait.units.${unit} = lib.removePrefix "https://" autheliaUrl;
+
     systemd = {
       tmpfiles.rules = ["d /var/lib/headplane 0750 root root -"];
       services = {

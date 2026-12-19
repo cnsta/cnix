@@ -67,6 +67,10 @@ in {
     })
 
     (mkIf config.services.cloudflared.enable {
+      cnix.server.infra.dnsWait.units =
+        mapAttrs' (id: _: nameValuePair "cloudflared-tunnel-${id}" "region1.v2.argotunnel.com")
+        config.services.cloudflared.tunnels;
+
       systemd.services =
         mapAttrs' (
           id: _:

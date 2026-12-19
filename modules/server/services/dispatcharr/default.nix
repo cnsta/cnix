@@ -24,7 +24,7 @@ in {
 
         extraOptions = [
           "--network=container:gluetun-${cfg.vpn}"
-          "--device=/dev/dri/renderD129:/dev/dri/renderD128"
+          "--device=/dev/dri/renderD128:/dev/dri/renderD128"
         ];
         environmentFiles = [config.age.secrets.dispatcharrEnvironment.path];
       };

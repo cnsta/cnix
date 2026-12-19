@@ -34,8 +34,10 @@ in {
           DISPLAY_TIMEZONE = srv.timeZone;
           DATETIME_FORMAT = "j M Y, H:i";
           CHART_DATETIME_FORMAT = "j/n H:i";
+          LOG_LEVEL = "info";
         };
         environmentFiles = [config.age.secrets.speedtestEnvironment.path];
+        extraOptions = ["--sysctl=net.ipv4.ping_group_range=0 2147483647"];
       };
     };
   };

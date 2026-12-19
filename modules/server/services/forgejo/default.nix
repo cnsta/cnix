@@ -14,6 +14,7 @@
 in {
   config = lib.mkIf cfg.enable {
     cnix.server.infra = {
+      dnsWait.units.${unit} = lib.removePrefix "https://" (clib.server.autheliaUrl config cfg);
       fail2ban.jails.${unit} = {
         serviceName = "${unit}";
         failRegex = ".*(Failed authentication attempt|invalid credentials|Attempted access of unknown user).* from <HOST>";

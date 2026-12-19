@@ -4,6 +4,7 @@
     ./anubis
     ./crowdsec
     ./cron
+    ./dns-wait
     ./fail2ban
     ./gluetun
     ./keepalived

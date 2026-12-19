@@ -25,6 +25,7 @@ in {
         ports = ["127.0.0.1:${toString cfg.port}:3001"];
         environment = {
           inherit (clib.server.containerEnv config) TZ PUID PGID;
+          XDG_CACHE_HOME = "/config/.cache";
           BRAINZMASH_BASE_URL = "api.lidarr.audio/api/v0.4";
 
           AURRAL_PUBLIC_URL = url;
