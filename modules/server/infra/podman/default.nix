@@ -5,9 +5,16 @@
 }: let
   infra = config.cnix.server.infra;
 in {
-  options.cnix.server.infra = {
-    podman.enable = lib.mkEnableOption "Enables Podman";
+  options = {
+    cnix.server.infra.podman.enable = lib.mkEnableOption "Enables Podman";
+
+    virtualisation.oci-containers.containers = lib.mkOption {
+      type = lib.types.attrsOf (lib.types.submodule {
+        config.extraOptions = lib.mkIf infra.podman.enable ["--cgroups=split"];
+      });
+    };
   };
+
   config = lib.mkIf infra.podman.enable {
     networking.firewall.trustedInterfaces = ["podman0"];
     virtualisation = {
@@ -25,5 +32,11 @@ in {
         };
       };
     };
+
+    systemd.services = lib.mapAttrs' (name: _:
+      lib.nameValuePair "podman-${name}" {
+        serviceConfig.SuccessExitStatus = "143";
+      })
+    config.virtualisation.oci-containers.containers;
   };
 }

@@ -15,6 +15,27 @@
   autheliaUrl = clib.server.autheliaUrl config cfg;
 
   headplanePort = 3005;
+  stunPort = 3478;
+
+  derpMap =
+    pkgs.runCommand "headscale-derpmap.yaml" {
+      nativeBuildInputs = [(pkgs.python3.withPackages (p: [p.pyyaml]))];
+    } ''
+      python3 - ${./derpmap.json} > $out <<'EOF'
+      import json, sys, yaml
+
+      def lower(v):
+          if isinstance(v, dict):
+              return {(int(k) if k.isdigit() else k.lower()): lower(x) for k, x in v.items()}
+          if isinstance(v, list):
+              return [lower(x) for x in v]
+          return v
+
+      data = lower(json.load(open(sys.argv[1])))
+      assert len(data["regions"]) >= 10, "derpmap.json has too few regions"
+      yaml.safe_dump(data, sys.stdout, sort_keys=True)
+      EOF
+    '';
 
   tailnet = srv.tailnet;
 
@@ -129,9 +150,20 @@ in {
         };
 
         derp = {
-          urls = ["https://controlplane.tailscale.com/derpmap/default"];
-          auto_update_enabled = true;
-          update_frequency = "24h";
+          urls = [];
+          paths = [derpMap];
+          auto_update_enabled = false;
+          server = {
+            enabled = true;
+            region_id = 999;
+            region_code = "cnst";
+            region_name = "sobotka";
+            verify_clients = true;
+            stun_listen_addr = "0.0.0.0:${toString stunPort}";
+            private_key_path = "/var/lib/headscale/derp_server_private.key";
+            automatically_add_embedded_derp_region = true;
+            ipv4 = srv.publicIp;
+          };
         };
 
         dns = {
@@ -190,6 +222,8 @@ in {
       environmentFiles = [config.age.secrets.headplaneEnv.path];
       extraOptions = ["--network=host"];
     };
+
+    networking.firewall.allowedUDPPorts = [stunPort];
 
     cnix.server.infra.dnsWait.units.${unit} = lib.removePrefix "https://" autheliaUrl;
 
