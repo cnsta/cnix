@@ -712,11 +712,11 @@
         "zig": "zig_2"
       },
       "locked": {
-        "lastModified": 1796070074,
-        "narHash": "sha256-OKhjNEczBBdGQ4JRwssBlIco6JOx8UUC+mO6LsTikkY=",
+        "lastModified": 1797708450,
+        "narHash": "sha256-hWfJIK+MZWAR/7lmHGLddyqBxhQ/nZDptLiTvVzwBlg=",
         "ref": "refs/heads/main",
-        "rev": "32982a62d985b3c4d6ee49c786361912d5c6554a",
-        "revCount": 40,
+        "rev": "20c10fd0848bd5f2106a2520e4f7025c1df578c4",
+        "revCount": 41,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/silt.git"
       },
