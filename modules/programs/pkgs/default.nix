@@ -131,6 +131,7 @@
     obs-studio
     protontricks
     claude-code
+    mistral-vibe
     rtk
     faugus-launcher
     tutanota-desktop
