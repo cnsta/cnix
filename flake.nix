@@ -42,6 +42,20 @@
                   };
                 };
             })
+            (_: prev: {
+              pythonPackagesExtensions =
+                prev.pythonPackagesExtensions
+                ++ [
+                  (pyFinal: pyPrev: {
+                    discogs-client = pyPrev.discogs-client.overridePythonAttrs {
+                      pname = "python3-discogs-client";
+                    };
+                    hid-parser = pyPrev.hid-parser.overridePythonAttrs {
+                      build-system = [pyFinal.flit-core_3];
+                    };
+                  })
+                ];
+            })
           ];
         };
 
