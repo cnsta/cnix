@@ -29,6 +29,20 @@
             input-fonts.acceptLicense = true;
             permittedInsecurePackages = ["olm-3.2.16"];
           };
+          overlays = [
+            # python 3.14.11 docs only build from inside Doc/.
+            # Drop once https://github.com/NixOS/nixpkgs/issues/607229 is fixed.
+            (_: prev: {
+              python3 =
+                prev.python3
+                // {
+                  doc = prev.python3.doc.overrideAttrs {
+                    preBuildSphinx = "cd Doc";
+                    sphinxRoot = ".";
+                  };
+                };
+            })
+          ];
         };
 
         treefmt.imports = [./treefmt.nix];
