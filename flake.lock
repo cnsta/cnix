@@ -356,11 +356,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796922696,
-        "narHash": "sha256-ZOUNrC2cJ9zry3VEeyolIGly7tWz+hXq96ePANZj+fI=",
+        "lastModified": 1798265307,
+        "narHash": "sha256-BchCdTVZ2ZUSAzDxQqZ/pP/s1ShthhCt9hDY2x7Ookk=",
         "ref": "refs/heads/main",
-        "rev": "22a52192539d6f3faf7d821fa14f0a759851f03b",
-        "revCount": 115,
+        "rev": "71023134b679b5844b525aa656f5f59f8af87e79",
+        "revCount": 117,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/levee.git"
       },
@@ -579,11 +579,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1798234616,
-        "narHash": "sha256-xh9E8LbLRFsngloBnK+6uiqQmi0UsNIvEoWZhaqYwjY=",
+        "lastModified": 1798277958,
+        "narHash": "sha256-5WiXzqawiE7i7OzktTEgkENcEMuwblRAlXR6xdPMTlg=",
         "ref": "refs/heads/main",
-        "rev": "b755d6b8112c7eb3efb42618612121d9307878fc",
-        "revCount": 430,
+        "rev": "7d2d47ca812b47cb2898f18daab2f1f4795064af",
+        "revCount": 435,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/delta.git"
       },
