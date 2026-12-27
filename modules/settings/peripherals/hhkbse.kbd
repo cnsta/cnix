@@ -8,15 +8,12 @@
   ä    40
   '    43
   <    86
-  >    100
-  ,    51
-  .    52
   -    53
 )
 
 (defsrc
   2 3 4 5 6 7 8 9 0 + ´ ' §
-  e p ¨
+  p ¨
   l ö ä
   -
   z x ralt
@@ -25,7 +22,7 @@
 
 (deflayer default
   _ _ _ _ _ _ _ _ _ _ pgdn pgup del
-  _ _ '
+  _ '
   _ _ _
   _
   _ _ @level3
@@ -34,7 +31,7 @@
 
 (deflayer level3
   RA-2 RA-3 S-4 RA-5 S-¨ RA-7 RA-8 RA-9 RA-0 RA-+ ⇥ ⇤ kp*
-  RA-5 ▲ RA-¨
+  ▲ RA-¨
   ◀ ▼ ▶
   RA-<
   RA-S-z RA-S-x @level3
@@ -46,6 +43,9 @@
   (lsft 4) (ralt 4)
   (lsft pgdn) (ralt 7)
   (lsft pgup) (ralt 0)
+  (lsft ralt +) (ralt ´)
+  (lsft del) (del)
+  (rsft del) (del)
 )
 
 (defalias

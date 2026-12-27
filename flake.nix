@@ -29,34 +29,7 @@
             input-fonts.acceptLicense = true;
             permittedInsecurePackages = ["olm-3.2.16"];
           };
-          overlays = [
-            # python 3.14.11 docs only build from inside Doc/.
-            # Drop once https://github.com/NixOS/nixpkgs/issues/607229 is fixed.
-            (_: prev: {
-              python3 =
-                prev.python3
-                // {
-                  doc = prev.python3.doc.overrideAttrs {
-                    preBuildSphinx = "cd Doc";
-                    sphinxRoot = ".";
-                  };
-                };
-            })
-            (_: prev: {
-              pythonPackagesExtensions =
-                prev.pythonPackagesExtensions
-                ++ [
-                  (pyFinal: pyPrev: {
-                    discogs-client = pyPrev.discogs-client.overridePythonAttrs {
-                      pname = "python3-discogs-client";
-                    };
-                    hid-parser = pyPrev.hid-parser.overridePythonAttrs {
-                      build-system = [pyFinal.flit-core_3];
-                    };
-                  })
-                ];
-            })
-          ];
+          overlays = [];
         };
 
         treefmt.imports = [./treefmt.nix];

@@ -130,9 +130,6 @@
     geekbench
     obs-studio
     protontricks
-    claude-code
-    mistral-vibe
-    rtk
     faugus-launcher
     tutanota-desktop
   ];
@@ -142,12 +139,16 @@
     beets
   ];
   agent = with pkgs; [
+    claude-code
+    mistral-vibe
     python3
     shellcheck
     hyperfine
     yq-go
     gdb
     perf
+    ast-grep
+    rtk
   ];
   # dev
   devLsps = with pkgs; [

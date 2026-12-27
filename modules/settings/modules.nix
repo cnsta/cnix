@@ -83,7 +83,7 @@ in {
         desktop = en "kbt";
         gui = en "kbt";
         server = en "s";
-        agent = en "kt";
+        agent = en "kbt";
         dev = {
           common = en "kt";
           php = en "t";
