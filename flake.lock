@@ -323,11 +323,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1798373086,
-        "narHash": "sha256-QpzTyVXBanaDxNN+ZFmoNGGgnLeFitPDW5ohhXAV5dw=",
+        "lastModified": 1798420543,
+        "narHash": "sha256-yjMvLOG9sfkbFaEjWyLxrhLgCUFYIITPmsfpRgB/Qyw=",
         "owner": "nix-community",
         "repo": "lanzaboote",
-        "rev": "47522a3bb1c9922e47d29e8667e0901e9698bae8",
+        "rev": "93e27165187fe704c8b5c0a21cd0c86f61588753",
         "type": "github"
       },
       "original": {
@@ -356,11 +356,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798265307,
-        "narHash": "sha256-BchCdTVZ2ZUSAzDxQqZ/pP/s1ShthhCt9hDY2x7Ookk=",
+        "lastModified": 1798454404,
+        "narHash": "sha256-15rngVtZBcZRpx86SglQmDfFEh7NhSMOnAbvwrdy4DU=",
         "ref": "refs/heads/main",
-        "rev": "71023134b679b5844b525aa656f5f59f8af87e79",
-        "revCount": 117,
+        "rev": "88a42bb43288456ff6bb7af49fc68b50383ec6e4",
+        "revCount": 134,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/levee.git"
       },
@@ -460,11 +460,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1798378623,
-        "narHash": "sha256-SXBwA/lU5TKk1QKqLMDZV6SWUfZeVFpzmFaUqjcby24=",
+        "lastModified": 1798454068,
+        "narHash": "sha256-O5Apb+p7PSXbcrOAflrTgsHAMNSF9XIFByj3lheDOI0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d21a571606d067663e4ebb56f58771f57abebbca",
+        "rev": "218a3718d8a0ed7eddb33557a5b9d1132f067600",
         "type": "github"
       },
       "original": {
@@ -512,11 +512,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798379012,
-        "narHash": "sha256-bxUGI9VAcwhEOYiIiB9WTL5C9oF82PswZBM93Idkr38=",
+        "lastModified": 1798392053,
+        "narHash": "sha256-ymuXf17TIk0b+JUAj6qxiD42R4ledBO60tS54ZoxWz8=",
         "owner": "notashelf",
         "repo": "nvf",
-        "rev": "f264e85394a91d8dd96d9b9b9576dec9ccfacf41",
+        "rev": "9eaf345dcd2cea0cdc7d56112d145e84427e7ac6",
         "type": "github"
       },
       "original": {
@@ -550,10 +550,10 @@
     "river": {
       "flake": false,
       "locked": {
-        "lastModified": 1798302534,
-        "narHash": "sha256-FbHVI1Lj71spQzsklaaOCmJXj1IRGdzhPE+FCkJ6Cug=",
+        "lastModified": 1798383312,
+        "narHash": "sha256-oVs7Ty7/jB6dMZNjskfwLD/htpm58sGmIjGeMeGOzxM=",
         "ref": "main",
-        "rev": "606390d05cbd3a8dece6d934cc3e906fb0bc1855",
+        "rev": "a48f8e83d747cb4da4b0932d009bab67c3776ec3",
         "shallow": true,
         "type": "git",
         "url": "https://codeberg.org/river/river"
@@ -579,11 +579,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1798308804,
-        "narHash": "sha256-qqGcLYDrj+rgaN36k6MkEoBQMHCh/f3uWL1D1aruVcE=",
+        "lastModified": 1798454457,
+        "narHash": "sha256-zvvmHChNtzFLwlD3fwmRx6NzshJmc0Vqv4aiSAKNIOg=",
         "ref": "refs/heads/main",
-        "rev": "cac3cfa65a8e2b1aacaa8055ded46c7ecb4e145b",
-        "revCount": 437,
+        "rev": "69561d5d0a650525baa19f5daa7d9832ff8bc2d2",
+        "revCount": 451,
         "type": "git",
         "url": "https://git.cnst.dev/cnst/delta.git"
       },
@@ -690,11 +690,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798360360,
-        "narHash": "sha256-o/hgIfdzx63lANwiyxBLifR23vVS6jK6mreNfvka6Fo=",
+        "lastModified": 1798450514,
+        "narHash": "sha256-ZrSXWbTothl+/j00NPIgtsMDZQpQ/SBO/QmHQ6HZhFI=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "571aca634c15edf0765a67167a4aa999f04324fe",
+        "rev": "59def1d7dacad833286281f8bfa4c8da6a549088",
         "type": "github"
       },
       "original": {
@@ -803,11 +803,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798261095,
-        "narHash": "sha256-ODE9PQIaE2KmUnwSHdSBvgU0Ow+b4/1gejTG3JyFlqM=",
+        "lastModified": 1798444664,
+        "narHash": "sha256-6A6taTouYtyB6iraxAhXvph37ZFPb1MfM7+GJzTbKDo=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "72a8b125a9551521244c01efec3221317a69d547",
+        "rev": "9239ea01dc0f5a652df6a1e3119df34112a11c63",
         "type": "github"
       },
       "original": {
