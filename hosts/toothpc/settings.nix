@@ -54,7 +54,7 @@
     };
 
     peripherals = {
-      logitech.enable = true;
+      logitech.enable = false;
       yubikey = {
         manager.enable = true;
         touch-detector.enable = true;
