@@ -176,6 +176,14 @@ in {
                   "matrix" = "http://127.0.0.1:11338";
                 };
               };
+              tunnelPort = mkOption {
+                type = types.nullOr types.port;
+                default = null;
+                description = ''
+                  Loopback port the Cloudflare tunnel connects to instead of `port`, for
+                  a proxy that filters public requests. `anubis.port` overrides it.
+                '';
+              };
               anubis = {
                 port = mkOption {
                   type = types.nullOr types.port;
