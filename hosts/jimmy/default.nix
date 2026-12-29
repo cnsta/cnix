@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }: {
   imports = [
@@ -41,19 +40,12 @@
 
   services.fstrim.enable = true;
 
-  zramSwap = {
-    enable = true;
-    memoryPercent = 25;
-  };
-
   swapDevices = [
     {
       device = "/var/lib/swapfile";
       size = 8 * 1024;
     }
   ];
-
-  hardware.enableRedistributableFirmware = true;
 
   system.stateVersion = lib.mkDefault "26.11";
 }
