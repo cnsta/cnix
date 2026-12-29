@@ -22,10 +22,11 @@ let
   kima = forHost "kima";
   bunk = forHost "bunk";
   sobotka = forHost "sobotka";
+  jimmy = forHost "jimmy";
   ziggy = forHost "ziggy";
   toothpc = forHost "toothpc";
 
-  all = kima ++ bunk ++ sobotka ++ ziggy ++ toothpc;
+  all = kima ++ bunk ++ sobotka ++ jimmy ++ ziggy ++ toothpc;
   ready = r: builtins.all builtins.isString r.publicKeys;
   pending = builtins.filter (n: !ready rules.${n}) (builtins.attrNames rules);
 
