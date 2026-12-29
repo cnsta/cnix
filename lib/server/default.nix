@@ -39,10 +39,13 @@
       ++ lib.mapAttrsToList (_: s: "${s.subdomain}.${local}")
       (lib.filterAttrs (_: s: s.localAlias) (routable config));
 
-    # Where a Cloudflare tunnel sends a service: its Anubis gate if it has one.
+    # Where a Cloudflare tunnel sends a service: its Anubis gate or `tunnelPort`
+    # if it has one.
     tunnelTarget = service: "http://127.0.0.1:${toString (
       if service.anubis.port != null
       then service.anubis.port
+      else if service.tunnelPort != null
+      then service.tunnelPort
       else service.port
     )}";
 
