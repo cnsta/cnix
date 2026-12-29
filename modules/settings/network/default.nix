@@ -13,6 +13,8 @@
     ;
   cfg = config.cnix.settings.network;
 in {
+  # imports = [./direct-link.nix];
+
   options = {
     cnix.settings.network = {
       enable = mkEnableOption "Enable the custom networking module";

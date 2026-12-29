@@ -63,26 +63,26 @@ in {
       nvf = en "t";
       yazi = en "kbt";
       zathura = en "kbt";
-      fish = en "kbtsz";
+      fish = all;
       git = all;
-      helix = when "kbts" {
+      helix = when "kbtsj" {
         enable = true;
-        languages = en "kbts";
+        languages = en "kbtsj";
         rust = en "kb";
         frontend = en "kt";
       };
       microfetch = all;
       river = en "kbt";
-      silt = en "kbts";
+      silt = en "kbtsj";
       ssh = en "kbt";
       zen-browser = en "kbt";
       # bundles
       pkgs = {
         minimal = en "z";
-        common = en "kbts";
+        common = en "kbtsj";
         desktop = en "kbt";
         gui = en "kbt";
-        server = en "s";
+        server = en "sj";
         agent = en "kbt";
         dev = {
           common = en "kt";
@@ -106,13 +106,13 @@ in {
       };
       dbus = all;
       flatpak = en "kbt";
-      fwupd = en "kbts";
+      fwupd = en "kbtsj";
       gnome = when "kbt" {
         keyring.enable = true;
         gvfs.enable = true;
       };
       greetd = en "kbt";
-      locate = en "kbts";
+      locate = en "kbtsj";
       nfs = none;
       openssh = all;
       pipewire = en "kbt";
@@ -133,7 +133,7 @@ in {
         "kbtz" = {
           enable = true;
         };
-        "s" = {
+        "sj" = {
           enable = true;
           memoryPercent = 15;
         };
@@ -156,7 +156,7 @@ in {
       choosepaper = en "kbt";
       pwvucontrol-toggle = en "kbt";
       extract = all;
-      update-images = en "sz";
+      update-images = en "sjz";
     };
   };
 }

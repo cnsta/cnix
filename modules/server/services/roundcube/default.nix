@@ -52,7 +52,7 @@ in {
           $config['smtp_port'] = 10588;
 
           $config['managesieve_host'] = '127.0.0.1';
-          $config['managesieve_port'] = 4190;
+          $config['managesieve_port'] = 10190;
 
           $config['product_name'] = 'cnixpost';
           $config['support_url'] = ''';

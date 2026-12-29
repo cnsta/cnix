@@ -21,6 +21,12 @@
     ip = "192.168.88.14";
     class = "server";
   };
+  jimmy = {
+    system = "x86_64-linux";
+    letter = "j";
+    ip = "192.168.88.120";
+    class = "server";
+  };
   ziggy = {
     system = "aarch64-linux";
     letter = "z";
