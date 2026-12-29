@@ -12,8 +12,6 @@
   en = clib.mkEn host;
   when = clib.mkWhen host;
 
-  # Service definitions. `hosts` (clib scope letters) is required: the
-  # service applies there and stays declared but disabled elsewhere.
   serviceDefs = {
     # infra
     glance = {
@@ -72,6 +70,19 @@
         checkPath = "/admin";
         category = "Infra";
         container.name = "pihole";
+      };
+    };
+
+    technitium = {
+      hosts = "s";
+      enable = false;
+      subdomain = "dns";
+      auth = false;
+      port = config.cnix.server.infra.technitium.webPort;
+      dashboard = {
+        icon = "technitium.svg";
+        checkPath = "/api/status";
+        category = "Infra";
       };
     };
 
@@ -390,7 +401,9 @@
       enable = true;
       subdomain = "vault";
       exposure = "dedicated-tunnel";
+      localAlias = true;
       port = 8222;
+      tunnelPort = 8223;
       securityHeaders = false;
       dashboard = {
         icon = "vaultwarden-light.svg";
@@ -536,6 +549,13 @@ in {
         };
       };
 
+      technitium = when "s" {
+        enable = false;
+        members = ["sobotka"]; # + bodie
+        primary = "sobotka";
+        extraAllowedSubnets = ["192.168.20.0/24"];
+      };
+
       keepalived = when "sz" {
         enable = true;
         members = ["sobotka" "ziggy"];
@@ -578,9 +598,9 @@ in {
     services = mkMerge [
       (genAttrs (builtins.attrNames serviceDefs) (_: {}))
       (mapAttrs (name: d:
-        when (d.hosts or (throw "modules/server/modules.nix: service `${name}` needs `hosts`"))
-        (removeAttrs d ["hosts"]))
-      serviceDefs)
+          when (d.hosts or (throw "modules/server/modules.nix: service `${name}` needs `hosts`"))
+          (removeAttrs d ["hosts"]))
+        serviceDefs)
     ];
   };
 }

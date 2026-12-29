@@ -2,6 +2,7 @@
   imports = [
     # ./cnixpost
     ./anubis
+    ./backup
     ./crowdsec
     ./cron
     ./dns-wait
@@ -11,6 +12,7 @@
     ./podman
     ./postgres
     ./tailscale
+    ./technitium
     ./traefik
     ./unbound
     ./www
