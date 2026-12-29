@@ -3,7 +3,6 @@
     boot = {
       kernel = {
         variant = "stable";
-        extraKernelParams = [""];
       };
       loader = {
         default = {
