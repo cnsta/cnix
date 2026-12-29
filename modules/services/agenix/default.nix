@@ -18,6 +18,8 @@
     sobotka = {
       cloudflareFirewallApiKey.file = self + "/secrets/cloudflareFirewallApiKey.age";
     };
+    jimmy = {
+    };
     ziggy = {
     };
     toothpc = {
