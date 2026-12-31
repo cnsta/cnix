@@ -119,11 +119,13 @@
   guiMedia = with pkgs; [
     krita
     feishin
+    xdg-terminal-exec # GTK apps launch tui apps (helix) through it
+  ];
+  guiFiles = lib.optionals (!config.cnix.programs.dolphin.enable) (with pkgs; [
     nautilus
     file-roller
-    xdg-terminal-exec # needed for launching tui apps (helix) through nautilus
-  ];
-  gui = guiSystem ++ guiCapture ++ guiImage ++ guiTheming ++ guiWayland ++ guiMedia;
+  ]);
+  gui = guiSystem ++ guiCapture ++ guiImage ++ guiTheming ++ guiWayland ++ guiMedia ++ guiFiles;
 
   # desktop/server
   desktop = with pkgs; [

@@ -4,17 +4,16 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.cnix.services.xdg;
   acct = config.cnix.settings.accounts;
 
-  fileManager = "org.gnome.Nautilus.desktop";
   imageManager = "swayimg.desktop";
   textEditor = "Helix.desktop";
-  inherit (cfg) browser;
+  inherit (cfg) browser fileManager archiveApp;
   mediaPlayer = "mpv.desktop";
   pdfViewer = "org.pwmt.zathura-pdf-mupdf.desktop";
-  archiveApp = "org.gnome.FileRoller.desktop";
 
   videoMimeTypes = [
     "video/H264"
@@ -183,6 +182,16 @@ in {
       type = types.str;
       example = "firefox.desktop";
       description = "Desktop file that opens web content (set per host in modules.nix).";
+    };
+    fileManager = mkOption {
+      type = types.str;
+      default = "org.gnome.Nautilus.desktop";
+      description = "Desktop file that opens directories.";
+    };
+    archiveApp = mkOption {
+      type = types.str;
+      default = "org.gnome.FileRoller.desktop";
+      description = "Desktop file that opens archives.";
     };
   };
 

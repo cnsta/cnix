@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: {
   imports = [
@@ -30,6 +31,21 @@
         gateway = [config.cnix.settings.site.router];
         linkConfig.RequiredForOnline = "routable";
       };
+    };
+  };
+
+  systemd.services.flush-initrd-network = {
+    description = "Flush initrd network config on eno2";
+    wantedBy = ["NetworkManager.service"];
+    before = ["NetworkManager.service"];
+    restartIfChanged = false;
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = [
+        "${pkgs.iproute2}/bin/ip route flush dev eno2"
+        "${pkgs.iproute2}/bin/ip address flush dev eno2"
+      ];
     };
   };
 

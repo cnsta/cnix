@@ -35,6 +35,7 @@ in {
     programs = {
       blender = en "k";
       byt = en "kbt";
+      dolphin = en "kbt";
       gimp = en "k";
       inkscape = en "k";
       lact = en "k";
@@ -60,7 +61,11 @@ in {
       foot = en "kbt";
       fuzzel = en "kbt";
       mpv = en "kbt";
-      nvf = en "t";
+      nvf = when "kbt" {
+        enable = true;
+        helixKeys = en "kb";
+        frontend = en "kt";
+      };
       yazi = en "kbt";
       zathura = en "kbt";
       fish = all;
@@ -144,6 +149,7 @@ in {
       udiskie = en "kbt";
       gpg = en "kbt";
       gtk = en "kbt";
+      qt = en "kbt";
       xdg = when {
         "kbt".enable = true;
         "kb".browser = "zen-beta.desktop";

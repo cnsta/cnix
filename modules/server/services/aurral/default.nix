@@ -26,7 +26,7 @@ in {
         environment = {
           inherit (clib.server.containerEnv config) TZ PUID PGID;
           XDG_CACHE_HOME = "/config/.cache";
-          BRAINZMASH_BASE_URL = "api.lidarr.audio/api/v0.4";
+          LIBRARY_FOLDER = "/data/media/music";
 
           AURRAL_PUBLIC_URL = url;
           OIDC_ENABLED = "true";

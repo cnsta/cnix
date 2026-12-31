@@ -5,6 +5,7 @@
     ./byt
     ./chromium
     ./direnv
+    ./dolphin
     ./element-desktop
     ./firefox
     ./foot

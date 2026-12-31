@@ -349,7 +349,7 @@
 
     slskd = {
       hosts = "s";
-      enable = false;
+      enable = true;
       vpn = "slskd";
       exposure = "local";
       port = 5030;
@@ -527,7 +527,7 @@ in {
             disableIpv6 = true;
           };
           dispatcharr = {};
-          slskd.extraPorts = ["8388:8388" "127.0.0.1:5031:5031" "50323:50323"];
+          slskd.ip = "10.88.0.252";
         };
       };
       podman = en "sz";

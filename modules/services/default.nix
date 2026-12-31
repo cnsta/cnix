@@ -18,6 +18,7 @@
     ./polkit
     ./power
     ./psd
+    ./qt
     ./samba
     ./scx
     ./swaybg
