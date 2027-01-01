@@ -116,7 +116,10 @@ in {
         keyring.enable = true;
         gvfs.enable = true;
       };
-      greetd = en "kbt";
+      greetd = when {
+        "kbt".enable = true;
+        "k".gameSession.enable = true;
+      };
       locate = en "kbtsj";
       nfs = none;
       openssh = all;
@@ -158,7 +161,7 @@ in {
     };
 
     scripts = {
-      screenshot = en "k";
+      screenshot = en "kbt";
       choosepaper = en "kbt";
       pwvucontrol-toggle = en "kbt";
       extract = all;

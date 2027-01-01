@@ -38,9 +38,16 @@
     then null
     else enabled.${head names};
 
+  gameSession = import ./game-session.nix {
+    inherit pkgs;
+    desktop = selected.command;
+  };
+
   selectedCommand =
     if selected == null
     then "true"
+    else if cfg.gameSession.enable
+    then getExe gameSession.loop
     else selected.command;
 
   sessionDirs = "${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
@@ -85,6 +92,19 @@ in {
         exclusive by definition.
       '';
     };
+
+    gameSession.enable = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Add the `game-session` command, to be bound to a key in River: it
+        closes Steam, leaves River and starts Steam's gamescope session in the
+        same login. Quitting Steam there starts River again.
+
+        Every window in River closes. The command names them and wants a second
+        press within 5 seconds.
+      '';
+    };
   };
 
   config = mkIf cfg.enable {
@@ -114,7 +134,21 @@ in {
           ${concatStringsSep ", " (attrNames compositors)}, or set sessionMenu.
         '';
       }
+      {
+        assertion = cfg.gameSession.enable -> !cfg.sessionMenu && rivercfg.enable;
+        message = ''
+          cnix.services.greetd.gameSession needs River as the one compositor
+          and sessionMenu off: the picker starts sessions directly, without the
+          loop that switches between them.
+        '';
+      }
+      {
+        assertion = cfg.gameSession.enable -> config.programs.steam.gamescopeSession.enable;
+        message = "cnix.services.greetd.gameSession needs cnix.programs.steam.";
+      }
     ];
+
+    environment.systemPackages = mkIf cfg.gameSession.enable [gameSession.switch];
 
     services.greetd = {
       enable = true;
