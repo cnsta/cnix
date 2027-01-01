@@ -24,7 +24,7 @@
   jimmy = {
     system = "x86_64-linux";
     letter = "j";
-    ip = "192.168.88.120";
+    ip = "192.168.88.15";
     class = "server";
   };
 }
