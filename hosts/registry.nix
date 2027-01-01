@@ -27,10 +27,4 @@
     ip = "192.168.88.120";
     class = "server";
   };
-  ziggy = {
-    system = "aarch64-linux";
-    letter = "z";
-    ip = "192.168.88.12";
-    class = "server";
-  };
 }

@@ -83,7 +83,7 @@
     self = node host;
     primary = node cfg.primary;
     inherit tlsPort zones;
-    inherit (cfg) clusterDomain nodeSettings allowedDomains;
+    inherit (cfg) clusterDomain nodeSettings allowedDomains blockedDomains;
     clusterSettings = cfg.settings;
   };
 
@@ -104,13 +104,13 @@ in {
 
     members = mkOption {
       type = types.listOf (types.enum (lib.attrNames (lib.filterAttrs (_: h: h ? ip) hosts)));
-      example = ["sobotka" "bodie"];
+      example = ["jimmy" "sobotka"];
       description = "Hosts (hosts/registry.nix names, each with an `ip`) forming the cluster.";
     };
 
     primary = mkOption {
       type = types.enum (lib.attrNames (lib.filterAttrs (_: h: h ? ip) hosts));
-      example = "sobotka";
+      example = "jimmy";
       description = ''
         Member that creates the cluster, the others join it. Every member holds an
         admin token for the primary, so pick the least exposed host.
@@ -152,6 +152,13 @@ in {
       default = [];
       example = ["s.youtube.com"];
       description = "Domains exempt from the block lists. Removing one here doesn't remove it from the console.";
+    };
+
+    blockedDomains = mkOption {
+      type = types.listOf types.str;
+      default = [];
+      example = ["ads.example.com"];
+      description = "Domains to block on top of the block lists, subdomains included. Removing one here doesn't remove it from the console.";
     };
 
     extraAllowedSubnets = mkOption {

@@ -56,7 +56,6 @@ in {
       daemonIOSchedClass = "idle";
     };
 
-    boot.binfmt.emulatedSystems = ["aarch64-linux"];
     systemd = {
       services.hydra-evaluator = {
         serviceConfig = {
@@ -109,7 +108,6 @@ in {
         systems = [
           "x86_64-linux"
           "i686-linux"
-          "aarch64-linux"
         ];
         maxJobs = 4;
         supportedFeatures = [

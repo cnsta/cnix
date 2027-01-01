@@ -163,14 +163,14 @@ in {
             };
             access_control = {
               default_policy = "deny";
-              rules = lib.mkAfter (serviceRules
-                ++ [
+              rules = lib.mkAfter ([
                   {
                     domain = ["*.${domain}" "*.${localDomain}"];
                     subject = subjectsFor ["admins"];
-                    policy = "one_factor";
+                    policy = "two_factor";
                   }
-                ]);
+                ]
+                ++ serviceRules);
             };
             password_policy.standard = {
               enabled = true;

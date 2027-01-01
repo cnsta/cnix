@@ -26,7 +26,6 @@
   sshConfig = ''
     Match host ${hostPatterns}
       StreamLocalBindUnlink yes
-      ForwardAgent yes
       SetEnv WAYLAND_DISPLAY=wayland-waypipe TERM=xterm-256color
 
     Host *

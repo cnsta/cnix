@@ -83,7 +83,7 @@ in {
       zen-browser = en "kbt";
       # bundles
       pkgs = {
-        minimal = en "z";
+        minimal = none;
         common = en "kbtsj";
         desktop = en "kbt";
         gui = en "kbt";
@@ -135,7 +135,7 @@ in {
       };
       udisks = en "kbt";
       zram = when {
-        "kbtz" = {
+        "kbt" = {
           enable = true;
         };
         "sj" = {
@@ -162,7 +162,7 @@ in {
       choosepaper = en "kbt";
       pwvucontrol-toggle = en "kbt";
       extract = all;
-      update-images = en "sjz";
+      update-images = en "sj";
     };
   };
 }

@@ -104,6 +104,9 @@ apply_settings .clusterSettings
 while read -r domain; do
   call allowed/add --data-urlencode "domain=$domain" >/dev/null
 done < <(get '.allowedDomains[]')
+while read -r domain; do
+  call blocked/add --data-urlencode "domain=$domain" >/dev/null
+done < <(get '.blockedDomains[]')
 
 # zones. $registry is a zone listing what Nix created, so removed names can be
 # cleaned up without touching hand-made zones. It syncs like any other zone and

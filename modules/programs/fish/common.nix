@@ -6,7 +6,6 @@
   abbrs = {
     us = "systemctl --user";
     rs = "sudo systemctl";
-    agecnix = "AGENIX_RULES=$NH_FLAKE/secrets/agenix-rules.nix agenix -i ~/.config/age/admin.key -e";
   };
 
   aliases = {
@@ -33,6 +32,8 @@
     reboot = "systemctl reboot";
     shutdown = "systemctl poweroff";
     mf = "microfetch";
+    agecnix = "AGENIX_RULES=$NH_FLAKE/secrets/agenix-rules.nix agenix -i ~/.config/age/admin.key -e";
+    nv = "nvim";
   };
 
   interactiveInit = ''

@@ -116,19 +116,26 @@
     }
   ];
 
-  # deny unless the user is in one of the service's groups.
-  policyFor = def: {
+  # deny unless the user is in one of the service's groups. First match wins:
+  # admins need two factors, the other groups one.
+  policyFor = def: let
+    inherit (lib.partition (g: g == "admins") def.service.groups) right wrong;
+    rule = policy: groups:
+      lib.optional (groups != []) {
+        inherit policy;
+        subject = map (g: "group:${g}") groups;
+      };
+  in {
     default_policy = "deny";
-    rules = [
-      {
-        policy = "deny";
-        subject = "group:lldap_strict_readonly";
-      }
-      {
-        policy = "one_factor";
-        subject = map (g: "group:${g}") def.service.groups;
-      }
-    ];
+    rules =
+      [
+        {
+          policy = "deny";
+          subject = "group:lldap_strict_readonly";
+        }
+      ]
+      ++ rule "two_factor" right
+      ++ rule "one_factor" wrong;
   };
 in {
   services.authelia.instances.main.settings.identity_providers.oidc = {

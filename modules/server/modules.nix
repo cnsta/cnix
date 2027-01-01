@@ -1,7 +1,6 @@
 {
   config,
   clib,
-  hosts,
   lib,
   pkgs,
   self,
@@ -60,7 +59,7 @@
     };
 
     pihole = {
-      hosts = "sz";
+      hosts = "s";
       enable = true;
       port = 8053;
       dashboard = {
@@ -530,43 +529,40 @@ in {
           slskd.ip = "10.88.0.252";
         };
       };
-      podman = en "sz";
+      podman = en "s";
 
-      unbound = when {
-        "sz" = {
-          enable = true;
-          serviceIp = hosts.sobotka.ip;
-          extraAllowedSubnets = ["192.168.20.0/24"];
-        };
-        "s" = {
-          profile = "large";
-          ioLatencyDevices = ["259:0" "254:2"];
-        };
-        "z" = {
-          profile = "small";
-          # ziggy can't see sobotka's service defs; keep its two fixed names.
-          extraNames = map (s: "${s}.${config.cnix.settings.site.domains.local}") ["traefik" "login"];
-        };
-      };
-
-      technitium = when "s" {
-        enable = false;
-        members = ["sobotka"]; # + bodie
-        primary = "sobotka";
-        extraAllowedSubnets = ["192.168.20.0/24"];
-      };
-
-      keepalived = when "sz" {
+      unbound = when "s" {
         enable = true;
-        members = ["sobotka" "ziggy"];
-        priority = when {
-          "s" = 20;
-          "z" = 10;
-        };
+        profile = "large";
+        extraAllowedSubnets = ["192.168.20.0/24"];
+        ioLatencyDevices = ["259:0" "254:2"];
+      };
+
+      technitium = when "j" {
+        enable = true;
+        members = ["jimmy"];
+        primary = "jimmy";
+        extraAllowedSubnets = ["192.168.20.0/24"];
+        allowedDomains = ["huggingface.co" "mandrillapp.com"];
+        blockedDomains = ["prisjakt.nu" "cdn.pji.nu" "pricespy-75b8.kxcdn.com"];
+      };
+
+      keepalived = when "s" {
+        enable = true;
+        members = ["sobotka"];
+        priority = 20;
         healthCheck = "${pkgs.ldns}/bin/drill -Q -p 5335 @127.0.0.1 . SOA";
-        interface = when {
-          "s" = "enp6s0";
-          "z" = "enu1u1";
+        interface = "enp6s0";
+      };
+
+      backup = when {
+        "s" = {
+          enable = true;
+          to = "jimmy";
+        };
+        "j" = {
+          enable = true;
+          store.from = ["sobotka"];
         };
       };
 

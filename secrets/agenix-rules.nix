@@ -23,10 +23,9 @@ let
   bunk = forHost "bunk";
   sobotka = forHost "sobotka";
   jimmy = forHost "jimmy";
-  ziggy = forHost "ziggy";
   toothpc = forHost "toothpc";
 
-  all = kima ++ bunk ++ sobotka ++ jimmy ++ ziggy ++ toothpc;
+  all = kima ++ bunk ++ sobotka ++ jimmy ++ toothpc;
   ready = r: builtins.all builtins.isString r.publicKeys;
   pending = builtins.filter (n: !ready rules.${n}) (builtins.attrNames rules);
 
@@ -78,17 +77,16 @@ let
     "speedtestEnvironment.age".publicKeys = sobotka;
     "dispatcharrEnvironment.age".publicKeys = sobotka;
     "aurralEnvironment.age".publicKeys = sobotka;
+    "hsPreauth.age".publicKeys = sobotka;
+    "keepalived.age".publicKeys = sobotka;
+    "traefikEnv.age".publicKeys = sobotka;
 
     # kima-specific
     "ntfyClientToken.age".publicKeys = kima;
 
-    # ziggy-specific
-    "ziggyPihole.age".publicKeys = ziggy;
-    "hsPreauth.age".publicKeys = sobotka;
-
-    # sobotka + ziggy
-    "keepalived.age".publicKeys = sobotka ++ ziggy;
-    "traefikEnv.age".publicKeys = sobotka ++ ziggy;
+    # sobotka + jimmy
+    "sobotkaBackup.age".publicKeys = sobotka ++ jimmy;
+    "technitiumAdmin.age".publicKeys = sobotka ++ jimmy;
 
     # toothpc-specific
     "toothpcSmbCredentials.age".publicKeys = toothpc;

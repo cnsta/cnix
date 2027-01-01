@@ -20,8 +20,6 @@
     };
     jimmy = {
     };
-    ziggy = {
-    };
     toothpc = {
     };
   };
