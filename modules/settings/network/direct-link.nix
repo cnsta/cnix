@@ -26,7 +26,7 @@ in {
 
     peer = mkOption {
       type = types.enum (lib.attrNames (lib.filterAttrs (_: h: h ? ip) hosts));
-      example = "bodie";
+      example = "jimmy";
       description = "Host at the other end (hosts/registry.nix name, with an `ip`).";
     };
 

@@ -33,7 +33,7 @@ in {
     to = mkOption {
       type = types.nullOr (types.enum withIp);
       default = null;
-      example = "bodie";
+      example = "jimmy";
       description = "Host that stores this one's backups. It has to list this host in `store.from`.";
     };
 

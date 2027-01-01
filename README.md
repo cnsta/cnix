@@ -8,7 +8,7 @@ for host-scoped enables.
 
 Some tools and apps I use:
 
-- **[nh](https://github.com/viperML/nh)**: A pretty cool "nix helper".
+- **[nh](https://github.com/nix-community/nh)**: A pretty cool "nix helper".
 - **[agenix](https://github.com/ryantm/agenix)**: Age-based encryption.
 - **[hjem](https://github.com/feel-co/hjem)**: Nix home management.
 - **[helix](https://github.com/helix-editor/helix)**: Neat vim-like editor.
@@ -19,9 +19,12 @@ Some tools and apps I use:
   says.
 - **[microfetch](https://github.com/NotAShelf/microfetch)**: It's neofetch but
   better.
-- **[river](https://codeberg.org/river/river)**: Awesome wlroots compositor.
-- **[delta](https://github.com/cnsta/delta)**: Simple, with one job: to manage
-  windows.
+- **[yazi](https://github.com/sxyazi/yazi)**: Terminal file manager, fast af.
+- **[nvf](https://github.com/NotAShelf/nvf)**: Neovim, configured in Nix.
+- **[levee](https://github.com/cnsta/levee)**: My screen locker, goes with
+  delta.
+- **[silt](https://github.com/cnsta/silt)**: Tells me how the last boot ended,
+  and why.
 - **[byt](https://github.com/cnsta/byt)**: A little VPN switcher I wrote.
 - **[litecrazy](https://github.com/cnsta/litecrazy)**: VERY niche mouse
   software.
@@ -29,22 +32,22 @@ Some tools and apps I use:
 ## Hosts
 
 - **bunk**: Thinkpad, L13 or thereabouts.
+- **jimmy**: Homelab server. EPYC 7402P.
 - **kima**: Main desktop. 9950X, 6950 XT.
-- **sobotka**: Homelab server. 3950X, Intel B580, Radeon Pro W5700.
+- **sobotka**: Homelab server. 3950X, Intel B580.
 - **toothpc**: Brother's desktop. Intel CPU, Nvidia GPU.
-- **ziggy**: Raspberry Pi running secondary pihole and unbound.
 
 ## Structure
 
 Quick map of the repository. Might not be 100% up to date.
 
-```
+```text
 hosts/        # Per-host configs (hardware, settings, hjem)
 lib/          # Custom helpers etc
 modules/
 ├ programs/   # Various program modules
 ├ services/   # Various service modules
-├ server/     # Homelab modules, sobotka and ziggy exclusive
+├ server/     # Homelab modules, sobotka and jimmy exclusive
 └ settings/   # Cross-cutting option declarations
 pkgs/         # Custom packages
 scripts/      # Shell scripts
@@ -54,7 +57,10 @@ system/       # Flake-level wiring (users, variables, substituters)
 
 The shared `modules.nix` file in `modules/settings/` is a frequent edit point.
 Every supported module appears once, host-scoped via single-letter shorthands
-(`k` = kima, `s` = sobotka, etc.).
+(`k` = kima, `s` = sobotka, etc.). The servers have their own in
+[`modules/server/`](modules/server/README.md).
+
+Reinstalling a host, or adding one? See [INSTALL.md](INSTALL.md).
 
 ## Inspiration
 
