@@ -1,16 +1,46 @@
 # cnixlab
 
-This is my homelab/server setup. It's a young project and big changes are
-common. Started as a "fork" of @notthebee's config but has since diverged quite
-a bit.
+- [`modules.nix`](modules.nix): what runs where, and the place to change it.
+- [`options.nix`](options.nix): the options all services share.
+- [`services/`](services): one module per service.
+- [`infra/`](infra): what the services rely on.
 
-## Features
+## How a service works
 
-I do like my Traefik/DNS "automation" solution: as I add and test new services
-in [`modules.nix`](modules.nix), their domains and DNS entries are generated
-automatically. This idea stems from @jtojnar's postgres module, which is quite
-neat.
+Each service has an entry in `modules.nix` with its host, subdomain, port and
+who can reach it. Its DNS records, Traefik route, Cloudflare tunnel,
+Authelia gate and dashboard tile are all generated from that.
 
-Other than that, it's a pretty stock standard NixOS homelab. You'll find native
-services, Podman containers, monitoring, nightly backups, Home Assistant, your
-usual arr suite and more.
+`exposure` decides who can reach it:
+
+- `local`: the LAN, and the tailnet too if it's behind Authelia.
+- `tailscale`: the LAN and the tailnet.
+- `tunnel`, `dedicated-tunnel`: the internet, through Cloudflare.
+- `public`: the internet, directly.
+
+To add one, write its module, import it in `services/default.nix` and give it an
+entry in `modules.nix`.
+
+## Services
+
+- **Login**: Authelia and LLDAP. Admins need two factors.
+- **Monitoring**: Grafana, Prometheus, Uptime Kuma, Speedtest Tracker, and
+  Glance as the dashboard.
+- **Dev**: Forgejo, Hydra, Harmonia as the binary cache, and a docs site.
+- **Media**: Jellyfin, Navidrome, Music Assistant, Aurral, Seerr, Dispatcharr,
+  Tdarr and the usual arr suite.
+- **Downloads**: qBittorrent, SABnzbd and slskd.
+- **Cloud**: Immich, Memos and Vaultwarden.
+- **The rest**: Headscale, Home Assistant, Miniflux and ntfy.
+
+Most of the media and all of the downloads run in Podman containers, the rest is
+mostly native NixOS services.
+
+## Infra
+
+- **traefik**: reverse proxy, with wildcard certificates from Let's Encrypt.
+- **technitium**: DNS with ad blocking, kept in sync between the servers.
+- **gluetun**: VPN containers that the arr suite and downloads run inside.
+- **anubis**, **crowdsec**, **fail2ban**: keep scrapers and worse out.
+- **backup**: nightly encrypted restic backups to the other server.
+- **www**: my website and the Cloudflare tunnels.
