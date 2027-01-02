@@ -39,26 +39,32 @@
 
   tailnet = srv.tailnet;
 
-  autheliaUp = srv.services.authelia.enable;
+  autheliaUp = clib.server.hostOf config "authelia" != null;
   site = config.cnix.settings.site;
-  tailnetServices =
-    lib.filterAttrs (
-      _: s: !(s.exposure == "local" && !(s.auth && autheliaUp))
-    )
-    (clib.server.routable config);
 
-  tailnetNames =
-    lib.mapAttrsToList (_: clib.server.mkFullDomain config) tailnetServices
-    ++ lib.concatLists (lib.mapAttrsToList (
-        _: s: map (sub: "${sub}.${clib.server.mkDomain config s}") (lib.attrNames s.ingress)
+  tailnetServers = lib.filterAttrs (_: c: c.cnix.server.infra.tailscale.enable) srv.servers;
+  tailnetIps = lib.mapAttrs (_: c: c.cnix.server.tailnet.ip) tailnetServers;
+  dnsServers = lib.filter (h: tailnetServers.${h}.cnix.server.infra.technitium.enable) (lib.attrNames tailnetServers);
+
+  namesOn = c: let
+    inherit (c.cnix.server.infra) www;
+    services =
+      lib.filterAttrs (
+        _: s: !(s.exposure == "local" && !(s.auth && autheliaUp))
       )
-      tailnetServices)
-    ++ clib.server.localAliases config
-    ++ lib.optional srv.infra.www.enable srv.infra.www.url;
+      (clib.server.routable c);
+  in
+    lib.mapAttrsToList (_: clib.server.mkFullDomain c) services
+    ++ lib.concatLists (lib.mapAttrsToList (
+        _: s: map (sub: "${sub}.${clib.server.mkDomain c s}") (lib.attrNames s.ingress)
+      )
+      services)
+    ++ clib.server.localAliases c
+    ++ lib.optional www.enable www.url;
 
   policy = pkgs.writeText "headscale-policy.json" (builtins.toJSON {
     groups = lib.mapAttrs' (g: users: lib.nameValuePair "group:${g}" users) tailnet.groups;
-    hosts.server = "${tailnet.ip}/32";
+    hosts = lib.mapAttrs (_: ip: "${ip}/32") tailnetIps;
     acls =
       lib.optional (tailnet.groups ? admins) {
         action = "accept";
@@ -68,7 +74,7 @@
       ++ lib.mapAttrsToList (g: _: {
         action = "accept";
         src = ["group:${g}"];
-        dst = ["server:53,443" "autogroup:internet:*"];
+        dst = map (h: "${h}:53,443") (lib.attrNames tailnetIps) ++ ["autogroup:internet:*"];
       }) (removeAttrs tailnet.groups ["admins"]);
   });
 
@@ -169,18 +175,18 @@ in {
         dns = {
           magic_dns = true;
           base_domain = "cnst.internal";
-          nameservers.global = [tailnet.ip];
+          nameservers.global = map (h: tailnetIps.${h}) dnsServers;
           search_domains = [];
-          extra_records =
-            map (name: {
-              type = "A";
-              inherit name;
-              value =
-                if name == fqdn
-                then srv.publicIp
-                else tailnet.ip;
-            })
-            tailnetNames;
+          extra_records = lib.concatLists (lib.mapAttrsToList (h: c:
+              map (name: {
+                type = "A";
+                inherit name;
+                value =
+                  if name == fqdn
+                  then srv.publicIp
+                  else tailnetIps.${h};
+              }) (namesOn c))
+            tailnetServers);
         };
 
         policy = {

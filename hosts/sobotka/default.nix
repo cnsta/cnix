@@ -73,7 +73,7 @@
   systemd.services.flush-initrd-network = {
     description = "Flush initrd network config on enp6s0";
     wantedBy = ["NetworkManager.service"];
-    before = ["NetworkManager.service" "keepalived.service"];
+    before = ["NetworkManager.service"];
     restartIfChanged = false;
     serviceConfig = {
       Type = "oneshot";

@@ -38,7 +38,6 @@ let
     "gluetunSlskdEnvironment.age".publicKeys = sobotka;
     "gluetunDispatcharrEnvironment.age".publicKeys = sobotka;
     "gluetunArrEnvironment.age".publicKeys = sobotka;
-    "sobotkaPihole.age".publicKeys = sobotka;
     "slskd.age".publicKeys = sobotka;
     "wwwCloudflared.age".publicKeys = sobotka;
     "lldapAdminPassword.age".publicKeys = sobotka;
@@ -77,16 +76,15 @@ let
     "speedtestEnvironment.age".publicKeys = sobotka;
     "dispatcharrEnvironment.age".publicKeys = sobotka;
     "aurralEnvironment.age".publicKeys = sobotka;
-    "hsPreauth.age".publicKeys = sobotka;
-    "keepalived.age".publicKeys = sobotka;
-    "traefikEnv.age".publicKeys = sobotka;
 
     # kima-specific
     "ntfyClientToken.age".publicKeys = kima;
 
     # sobotka + jimmy
+    "hsPreauth.age".publicKeys = sobotka ++ jimmy;
     "sobotkaBackup.age".publicKeys = sobotka ++ jimmy;
     "technitiumAdmin.age".publicKeys = sobotka ++ jimmy;
+    "traefikEnv.age".publicKeys = sobotka ++ jimmy;
 
     # toothpc-specific
     "toothpcSmbCredentials.age".publicKeys = toothpc;

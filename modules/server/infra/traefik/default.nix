@@ -2,6 +2,7 @@
   lib,
   clib,
   config,
+  hosts,
   self,
   ...
 }: let
@@ -20,7 +21,12 @@
   lan = [site.subnets.lan];
   tailnet = [site.subnets.tailnet4 site.subnets.tailnet6];
 
-  autheliaUp = srv.services.authelia.enable;
+  autheliaUp = clib.server.hostOf config "authelia" != null;
+
+  # They ask this host's Authelia about their own visitors.
+  otherServers = lib.optionals srv.services.authelia.enable (
+    map (h: "${hosts.${h}.ip}/32") (lib.remove config.networking.hostName (lib.attrNames srv.servers))
+  );
 
   accessLog = "/var/log/traefik/access.log";
 
@@ -135,7 +141,7 @@ in {
 
             websecure = {
               address = ":443";
-              forwardedHeaders.trustedIPs = trustedProxies;
+              forwardedHeaders.trustedIPs = trustedProxies ++ otherServers;
               transport.respondingTimeouts = {
                 readTimeout = "0s";
                 idleTimeout = "3600s";

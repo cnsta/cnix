@@ -57,20 +57,6 @@
       };
     };
 
-    pihole = {
-      hosts = "s";
-      enable = false;
-      port = 8053;
-      dashboard = {
-        name = "PiHole";
-        icon = "pi-hole.svg";
-        path = "/admin";
-        checkPath = "/admin";
-        category = "Infra";
-        container.name = "pihole";
-      };
-    };
-
     technitium = {
       hosts = "s";
       enable = true;
@@ -497,15 +483,21 @@ in {
       passwordFile = config.age.secrets.smtp.path;
     };
 
-    tailnet.ip = "100.64.88.2";
+    tailnet.ip = when {
+      "s" = "100.64.88.2";
+      "j" = "100.64.88.5";
+    };
     tailnet.groups = {
       admins = ["cnst@cnix.dev"];
       users = ["fredrik@libellux.com"];
     };
 
     infra = {
-      traefik = en "s";
-      tailscale = en "s";
+      traefik = when {
+        "sj".enable = true;
+        "j".subdomain = "traefik-jimmy";
+      };
+      tailscale = en "sj";
       gluetun = when "s" {
         enable = true;
         instances = {
@@ -529,13 +521,6 @@ in {
         };
       };
       podman = en "s";
-
-      unbound = when "s" {
-        enable = false;
-        profile = "large";
-        extraAllowedSubnets = ["192.168.20.0/24"];
-        ioLatencyDevices = ["259:0" "254:2"];
-      };
 
       technitium = when "sj" {
         enable = true;

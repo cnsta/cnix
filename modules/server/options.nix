@@ -1,6 +1,8 @@
 {
   lib,
   config,
+  hosts,
+  self,
   ...
 }: let
   inherit (lib) mkOption types;
@@ -8,6 +10,20 @@
   ifTheyExist = groups: builtins.filter (group: builtins.hasAttr group config.users.groups) groups;
 in {
   options.cnix.server = {
+    servers = mkOption {
+      type = types.lazyAttrsOf types.raw;
+      readOnly = true;
+      internal = true;
+      default =
+        lib.mapAttrs (
+          name: _:
+            if name == config.networking.hostName
+            then config
+            else self.nixosConfigurations.${name}.config
+        )
+        (lib.filterAttrs (_: h: h.class == "server") hosts);
+      description = "Config of every server, by host name, for modules that serve or reach services on other hosts.";
+    };
     enable = lib.mkEnableOption "The server services and configuration variables";
     user = lib.mkOption {
       default = "share";
@@ -104,7 +120,7 @@ in {
         description = ''
           Headscale ACL groups as group name -> headscale users (email for OIDC users,
           see `headscale users list`). `admins` reach everything, every other group
-          reaches only this server's DNS and HTTPS.
+          reaches only the servers' DNS and HTTPS.
         '';
       };
     };
@@ -154,7 +170,7 @@ in {
                 type = types.bool;
                 default = false;
                 description = ''
-                  Also answer on <subdomain>.<local domain> (Traefik router, unbound
+                  Also answer on <subdomain>.<local domain> (Traefik router, DNS
                   record, tailnet name), for services whose public name LAN clients
                   shouldn't need (Authelia).
                 '';

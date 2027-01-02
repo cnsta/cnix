@@ -1,4 +1,4 @@
-{config, ...}: {
+{hosts, ...}: {
   cnix.settings = {
     boot = {
       kernel = {
@@ -45,7 +45,7 @@
       enable = true;
       tailscale.enable = true;
       bluetooth.enable = true;
-      nameservers = with config.cnix.settings.site; [router dnsVip];
+      nameservers = [hosts.sobotka.ip hosts.jimmy.ip];
       search = [
         "stalk-regulus.ts.net"
       ];

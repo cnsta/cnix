@@ -55,7 +55,6 @@ in {
         ]
         ++ lib.optional srv.infra.traefik.enable (job "traefik" (local ports.traefik))
         ++ lib.optional srv.infra.crowdsec.enable (job "crowdsec" (local (config.services.crowdsec.settings.config.prometheus.listen_port or 6060)))
-        ++ lib.optional srv.infra.unbound.enable (job "unbound" (local exporters.unbound.port))
         ++ lib.optional config.services.postgresql.enable (job "postgres" (local exporters.postgres.port))
         ++ lib.optional srv.services.headscale.enable (job "headscale" config.services.headscale.settings.metrics_listen_addr)
         ++ lib.optional srv.services.authelia.enable (job "authelia" (local ports.authelia))
@@ -89,18 +88,6 @@ in {
           enable = true;
           listenAddress = "127.0.0.1";
           port = 9633;
-        };
-
-        unbound = lib.mkIf srv.infra.unbound.enable {
-          enable = true;
-          listenAddress = "127.0.0.1";
-          port = 9167;
-          unbound = {
-            host = "unix://${config.services.unbound.localControlSocketPath}";
-            ca = null;
-            certificate = null;
-            key = null;
-          };
         };
 
         postgres = lib.mkIf config.services.postgresql.enable {

@@ -1,11 +1,21 @@
 {
+  config,
   lib,
+  clib,
   srv,
   unit,
   helpers,
   ...
 }: let
   inherit (helpers) mkIcon publicUrl;
+
+  host = config.networking.hostName;
+
+  services =
+    lib.concatMapAttrs (
+      h: c: lib.mapAttrs (_: s: s // {host = h;}) (lib.filterAttrs (_: s: s.enable) c.cnix.server.services)
+    )
+    srv.servers;
 
   # Display order; categories not listed here are appended alphabetically,
   # so a new category in modules.nix can never silently disappear.
@@ -19,20 +29,22 @@
     "Automation"
   ];
 
-  used = lib.unique (lib.filter (c: c != "") (lib.mapAttrsToList (_: s: s.dashboard.category) srv.services));
+  used = lib.unique (lib.filter (c: c != "") (lib.mapAttrsToList (_: s: s.dashboard.category) services));
   categories = lib.filter (c: lib.elem c used) order ++ lib.sort lib.lessThan (lib.subtractLists order used);
 
   servicesIn = category:
     lib.filterAttrs (
       name: s:
-        name != unit && s.enable && s.dashboard.category == category
+        name != unit && s.dashboard.category == category
     )
-    srv.services;
+    services;
 
   checkUrlFor = s:
     if s.dashboard.checkUrl != ""
     then s.dashboard.checkUrl
-    else "http://localhost:${toString s.port}${s.dashboard.checkPath}";
+    else if s.host == host
+    then "http://localhost:${toString s.port}${s.dashboard.checkPath}"
+    else "${clib.server.mkUrl config s}${s.dashboard.checkPath}";
 
   mkSite = _name: s:
     lib.filterAttrs (_: v: v != null) ({

@@ -5,7 +5,6 @@ IMAGES=(
   ghcr.io/lklynet/aurral:latest
   ghcr.io/haveagitgat/tdarr:latest
   ghcr.io/haveagitgat/tdarr_node:latest
-  docker.io/pihole/pihole:latest
   ghcr.io/hotio/qbittorrent:latest
   ghcr.io/hotio/radarr:latest
   ghcr.io/hotio/sonarr:latest

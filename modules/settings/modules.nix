@@ -22,7 +22,6 @@ in {
       };
       mail = "adam@cnst.dev";
       router = "192.168.88.1";
-      dnsVip = "192.168.88.69";
       loginServer = "https://hs.cnst.dev";
       subnets = {
         lan = "192.168.88.0/24";

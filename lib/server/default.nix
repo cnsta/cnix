@@ -29,6 +29,12 @@
       (_: s: s.enable && s.routed && s.subdomain != "")
       config.cnix.server.services;
 
+    # Server that runs a service, null if none does.
+    hostOf = config: name: let
+      inherit (config.cnix.server) servers;
+    in
+      lib.findFirst (h: servers.${h}.cnix.server.services.${name}.enable) null (lib.attrNames servers);
+
     # Extra names served besides each service's own: `localAlias` services
     # also answer on the local domain, plus the Traefik dashboard.
     localAliases = config: let

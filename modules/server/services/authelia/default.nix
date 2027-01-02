@@ -39,13 +39,29 @@
           '';
       });
 
+  authHost = clib.server.hostOf config unit;
+
+  forwardAuth = url: {
+    address = "${url}/api/authz/forward-auth";
+    trustForwardHeader = true;
+    maxResponseBodySize = 8192;
+    authResponseHeaders = [
+      "Remote-User"
+      "Remote-Groups"
+      "Remote-Email"
+      "Remote-Name"
+    ];
+  };
+
   subjectsFor = groups: map (g: "group:${g}") groups;
 
-  serviceRules = lib.mapAttrsToList (_: s: {
-    domain = clib.server.mkFullDomain config s;
-    subject = subjectsFor s.groups;
-    policy = "one_factor";
-  }) (lib.filterAttrs (_: s: s.auth) (clib.server.routable config));
+  serviceRules = lib.concatLists (lib.mapAttrsToList (_: server:
+      lib.mapAttrsToList (_: s: {
+        domain = clib.server.mkFullDomain server s;
+        subject = subjectsFor s.groups;
+        policy = "one_factor";
+      }) (lib.filterAttrs (_: s: s.auth) (clib.server.routable server)))
+    srv.servers);
 in {
   imports = [
     ./clients.nix
@@ -54,6 +70,11 @@ in {
   config = lib.mkMerge [
     (lib.mkIf (!cfg.enable) {
       services.authelia.instances.main.secrets.manual = true;
+    })
+
+    (lib.mkIf (!cfg.enable && authHost != null && srv.infra.traefik.enable) {
+      services.traefik.dynamicConfigOptions.http.middlewares.${unit}.forwardAuth =
+        forwardAuth "https://${srv.servers.${authHost}.cnix.server.services.${unit}.subdomain}.${localDomain}";
     })
 
     (lib.mkIf cfg.enable {
@@ -113,19 +134,7 @@ in {
       };
 
       services = {
-        traefik.dynamicConfigOptions.http = {
-          middlewares.authelia.forwardAuth = {
-            address = "http://localhost:${toString cfg.port}/api/authz/forward-auth";
-            trustForwardHeader = true;
-            maxResponseBodySize = 8192;
-            authResponseHeaders = [
-              "Remote-User"
-              "Remote-Groups"
-              "Remote-Email"
-              "Remote-Name"
-            ];
-          };
-        };
+        traefik.dynamicConfigOptions.http.middlewares.${unit}.forwardAuth = forwardAuth "http://localhost:${toString cfg.port}";
 
         authelia.instances.main = {
           enable = true;

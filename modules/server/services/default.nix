@@ -22,7 +22,6 @@
     ./navidrome
     ./ntfy
     ./ollama
-    ./pihole
     ./prometheus
     ./roundcube
     ./slskd

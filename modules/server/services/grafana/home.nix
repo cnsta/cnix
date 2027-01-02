@@ -110,10 +110,11 @@
       // {
         w = a.w or 8;
         h = a.h or 7;
-        targets = lib.imap0 (i: e:
-          query e
-          // {refId = builtins.elemAt ["A" "B" "C" "D" "E"] i;})
-        exprs;
+        targets =
+          lib.imap0 (i: e:
+            query e
+            // {refId = builtins.elemAt ["A" "B" "C" "D" "E"] i;})
+          exprs;
         options = {
           legend = {
             displayMode = "list";
@@ -386,38 +387,28 @@
             expr = "headscale_nodestore_nodes";
             colorMode = "value";
             thresholds = steps [[null "blue"]];
-          })
-          (stat {
-            title = "DNS queries";
-            expr = "sum(rate(unbound_queries_total[5m]))";
-            unit = "reqps";
-            colorMode = "value";
-            thresholds = steps [[null "blue"]];
-          })
-          (stat {
-            title = "DNS cache hits";
-            expr = "sum(rate(unbound_cache_hits_total[5m])) / (sum(rate(unbound_cache_hits_total[5m])) + sum(rate(unbound_cache_misses_total[5m])))";
-            unit = "percentunit";
-            colorMode = "value";
-            thresholds = steps [[null "orange"] [0.5 "green"]];
+            w = 6;
           })
           (stat {
             title = "Postgres connections";
             expr = "sum(pg_stat_database_numbackends)";
             colorMode = "value";
             thresholds = steps [[null "blue"]];
+            w = 6;
           })
           (stat {
             title = "Hydra building";
             expr = "hydraqueuerunner_steps_building";
             colorMode = "value";
             thresholds = steps [[null "blue"]];
+            w = 6;
           })
           (stat {
             title = "Hydra queue";
             expr = "hydraqueuerunner_steps_runnable + hydraqueuerunner_steps_waiting";
             colorMode = "value";
             thresholds = steps [[null "blue"]];
+            w = 6;
           })
         ]
         [

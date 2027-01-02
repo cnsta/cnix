@@ -22,11 +22,6 @@
       rev = 8;
       hash = "sha256-UhusNAZbyt7fJV/DhFUK4FKOmnTpG0R15YO2r+nDnMc=";
     };
-    unbound = {
-      id = 11705;
-      rev = 1;
-      hash = "sha256-Thje1QgDEb+Qyj3FlwG6syIl/86vs6L7qX53NkctsZk=";
-    };
     crowdsec = {
       id = 21419;
       rev = 6;

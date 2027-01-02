@@ -5,7 +5,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.cnix.server.infra.tailscale;
   iface = builtins.head (builtins.attrNames config.cnix.settings.network.interfaces);
 in {
@@ -60,6 +61,7 @@ in {
         extraUpFlags = [
           "--login-server=${config.cnix.settings.site.loginServer}"
           "--accept-dns=false"
+          "--advertise-exit-node"
         ];
         extraSetFlags = [
           "--advertise-exit-node"

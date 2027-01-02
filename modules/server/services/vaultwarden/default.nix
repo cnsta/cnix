@@ -51,7 +51,7 @@ in {
               service = unit;
             };
             "${unit}-local".middlewares = lib.mkAfter (
-              lib.optional config.cnix.server.services.authelia.enable "authelia" ++ ["${unit}-admin"]
+              lib.optional (clib.server.hostOf config "authelia" != null) "authelia" ++ ["${unit}-admin"]
             );
           };
         };

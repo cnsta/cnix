@@ -14,7 +14,6 @@
     ./tailscale
     ./technitium
     ./traefik
-    ./unbound
     ./www
   ];
 }

@@ -23,8 +23,7 @@ in {
       description = ''
         Units that need DNS as they start (OIDC discovery, tunnel edges), each
         with a name it resolves. The unit waits until that name resolves, because
-        the host's resolver is a container that comes up a few seconds later in
-        boot. Resolver-agnostic: it only asks getent.
+        the host's own DNS server comes up a few seconds later in boot. Resolver-agnostic: it only asks getent.
       '';
     };
     timeout = lib.mkOption {

@@ -29,11 +29,6 @@
     ++ (with site.subnets; [podman lan tailnet4])
     ++ map (h: hosts.${h}.ip) cfg.members;
 
-  configOf = name:
-    if name == host
-    then config
-    else self.nixosConfigurations.${name}.config;
-
   namesOn = c: let
     inherit (c.cnix.server) infra;
     routable = clib.server.routable c;
@@ -47,13 +42,13 @@
     ++ lib.optionals infra.www.enable [infra.www.url site.domains.local];
 
   traefikHosts =
-    lib.filter (name: hosts.${name}.class == "server" && (configOf name).cnix.server.infra.traefik.enable)
-    (lib.attrNames hosts);
+    lib.filter (name: srv.servers.${name}.cnix.server.infra.traefik.enable)
+    (lib.attrNames srv.servers);
 
   owners =
     lib.foldl' (
       acc: name:
-        lib.foldl' (a: fqdn: a // {${fqdn} = lib.unique ((a.${fqdn} or []) ++ [name]);}) acc (namesOn (configOf name))
+        lib.foldl' (a: fqdn: a // {${fqdn} = lib.unique ((a.${fqdn} or []) ++ [name]);}) acc (namesOn srv.servers.${name})
     ) {}
     traefikHosts;
   contested = lib.filterAttrs (fqdn: names: lib.length names > 1 && !(cfg.extraRecords ? ${fqdn})) owners;
@@ -190,22 +185,10 @@ in {
       example = {cacheMinimumRecordTtl = 60;};
       description = "Like `settings`, for those the API docs don't mark as a cluster parameter.";
     };
-
-    healthCheck = mkOption {
-      type = types.str;
-      readOnly = true;
-      default = "${pkgs.ldns}/bin/drill -Q @127.0.0.1 ${host}.${cfg.clusterDomain} A";
-      defaultText = lib.literalMD "a query for this node's own name on :53";
-      description = "Check for infra.keepalived.healthCheck. Needs no upstream, so an internet outage doesn't move the VIP.";
-    };
   };
 
   config = mkIf cfg.enable {
     assertions = [
-      {
-        assertion = !srv.services.pihole.enable && !srv.infra.unbound.enable;
-        message = "cnix.server.infra.technitium replaces Pi-hole and unbound, disable both on ${host}.";
-      }
       {
         assertion = lib.elem host cfg.members && lib.elem cfg.primary cfg.members;
         message = "cnix.server.infra.technitium.members must list ${host} and the primary (${cfg.primary}).";
