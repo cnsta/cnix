@@ -7,8 +7,8 @@
     ./cron
     ./dns-wait
     ./fail2ban
+    ./glance-agent
     ./gluetun
-    ./keepalived
     ./podman
     ./postgres
     ./tailscale

@@ -1,5 +1,6 @@
 {
   config,
+  hosts,
   lib,
   self,
   clib,
@@ -12,7 +13,7 @@
   helpers = import ./helpers.nix {inherit config lib clib;};
 
   w = import ./widgets {
-    inherit config lib clib srv unit helpers;
+    inherit config hosts lib self clib srv unit helpers;
   };
 in {
   config = lib.mkIf cfg.enable {

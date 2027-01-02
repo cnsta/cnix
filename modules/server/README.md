@@ -43,4 +43,5 @@ mostly native NixOS services.
 - **gluetun**: VPN containers that the arr suite and downloads run inside.
 - **anubis**, **crowdsec**, **fail2ban**: keep scrapers and worse out.
 - **backup**: nightly encrypted restic backups to the other server.
+- **glance-agent**: puts the other server on the Glance dashboard.
 - **www**: my website and the Cloudflare tunnels.

@@ -2,7 +2,6 @@
   config,
   clib,
   lib,
-  pkgs,
   self,
   ...
 }: let
@@ -60,7 +59,7 @@
 
     pihole = {
       hosts = "s";
-      enable = true;
+      enable = false;
       port = 8053;
       dashboard = {
         name = "PiHole";
@@ -74,7 +73,7 @@
 
     technitium = {
       hosts = "s";
-      enable = false;
+      enable = true;
       subdomain = "dns";
       auth = false;
       port = config.cnix.server.infra.technitium.webPort;
@@ -532,27 +531,19 @@ in {
       podman = en "s";
 
       unbound = when "s" {
-        enable = true;
+        enable = false;
         profile = "large";
         extraAllowedSubnets = ["192.168.20.0/24"];
         ioLatencyDevices = ["259:0" "254:2"];
       };
 
-      technitium = when "j" {
+      technitium = when "sj" {
         enable = true;
-        members = ["jimmy"];
+        members = ["jimmy" "sobotka"];
         primary = "jimmy";
         extraAllowedSubnets = ["192.168.20.0/24"];
         allowedDomains = ["huggingface.co" "mandrillapp.com"];
         blockedDomains = ["prisjakt.nu" "cdn.pji.nu" "pricespy-75b8.kxcdn.com"];
-      };
-
-      keepalived = when "s" {
-        enable = true;
-        members = ["sobotka"];
-        priority = 20;
-        healthCheck = "${pkgs.ldns}/bin/drill -Q -p 5335 @127.0.0.1 . SOA";
-        interface = "enp6s0";
       };
 
       backup = when {
@@ -564,6 +555,11 @@ in {
           enable = true;
           store.from = ["sobotka"];
         };
+      };
+
+      glance-agent = when "j" {
+        enable = true;
+        from = "sobotka";
       };
 
       crowdsec = en "s";
