@@ -214,7 +214,6 @@ in {
                   middlewares =
                     ["security-headers" "private"]
                     ++ lib.optional autheliaUp "authelia";
-                  tls = {};
                 };
               }
               // lib.mapAttrs' (name: s:
