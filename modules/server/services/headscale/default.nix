@@ -231,7 +231,7 @@ in {
 
     networking.firewall.allowedUDPPorts = [stunPort];
 
-    cnix.server.infra.dnsWait.units.${unit} = lib.removePrefix "https://" autheliaUrl;
+    cnix.server.infra.dnsWait.units.${unit} = "${autheliaUrl}/.well-known/openid-configuration";
 
     systemd = {
       tmpfiles.rules = ["d /var/lib/headplane 0750 root root -"];

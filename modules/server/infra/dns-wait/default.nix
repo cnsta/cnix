@@ -6,24 +6,32 @@
 }: let
   cfg = config.cnix.server.infra.dnsWait;
 
-  waitFor = unit: host:
-    pkgs.writeShellScript "${unit}-wait-for-dns" ''
-      for ((i = 0; i < ${toString cfg.timeout}; i++)); do
-        ${pkgs.getent}/bin/getent hosts ${lib.escapeShellArg host} >/dev/null && exit 0
+  ready = target:
+    if lib.hasPrefix "https://" target
+    then "${pkgs.curl}/bin/curl -sf -m 5 -o /dev/null ${lib.escapeShellArg target}"
+    else "${pkgs.getent}/bin/getent hosts ${lib.escapeShellArg target} >/dev/null";
+
+  waitFor = unit: target:
+    pkgs.writeShellScript "${unit}-wait" ''
+      while ((SECONDS < ${toString cfg.timeout})); do
+        ${ready target} && exit 0
         ${pkgs.coreutils}/bin/sleep 1
       done
-      echo "${host} still doesn't resolve after ${toString cfg.timeout} s, starting anyway" >&2
+      echo "${target} still isn't ready after ${toString cfg.timeout} s, starting anyway" >&2
     '';
 in {
   options.cnix.server.infra.dnsWait = {
     units = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
       default = {};
-      example = {headscale = "login.example.com";};
+      example = {
+        cloudflared = "region1.v2.argotunnel.com";
+        headscale = "https://login.example.com/.well-known/openid-configuration";
+      };
       description = ''
-        Units that need DNS as they start (OIDC discovery, tunnel edges), each
-        with a name it resolves. The unit waits until that name resolves, because
-        the host's own DNS server comes up a few seconds later in boot. Resolver-agnostic: it only asks getent.
+        Units that need another service as they start, each with a name that has to
+        resolve or an https URL that has to answer. At boot and after a deploy,
+        the DNS server or Authelia can be up a few seconds later.
       '';
     };
     timeout = lib.mkOption {
@@ -35,8 +43,8 @@ in {
 
   config = lib.mkIf (cfg.units != {}) {
     systemd.services =
-      lib.mapAttrs (unit: host: {
-        serviceConfig.ExecStartPre = lib.mkBefore ["${waitFor unit host}"];
+      lib.mapAttrs (unit: target: {
+        serviceConfig.ExecStartPre = lib.mkBefore ["${waitFor unit target}"];
       })
       cfg.units;
   };
