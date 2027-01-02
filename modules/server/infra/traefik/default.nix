@@ -53,6 +53,19 @@
     })
     services;
 
+  # Glance on another server checks these, and has no login.
+  glanceHost = clib.server.hostOf config "glance";
+  checkRouters = lib.optionalAttrs (autheliaUp && glanceHost != null && glanceHost != config.networking.hostName) (
+    lib.mapAttrs' (name: service:
+      lib.nameValuePair "${name}-check" {
+        entryPoints = ["websecure"];
+        rule = "Host(`${clib.server.mkFullDomain config service}`) && ClientIP(`${hosts.${glanceHost}.ip}`) && Method(`GET`)";
+        service = name;
+        middlewares = lib.optional service.securityHeaders "security-headers";
+        tls = {};
+      }) (lib.filterAttrs (_: s: s.auth && s.dashboard.category != "") routable)
+  );
+
   generateServices = services:
     lib.mapAttrs (_: service: {
       loadBalancer.servers = [{url = "http://localhost:${toString service.port}";}];
@@ -192,6 +205,7 @@ in {
 
             routers =
               generateRouters routable
+              // checkRouters
               // {
                 api = {
                   entryPoints = ["websecure"];

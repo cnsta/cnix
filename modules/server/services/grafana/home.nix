@@ -387,28 +387,14 @@
             expr = "headscale_nodestore_nodes";
             colorMode = "value";
             thresholds = steps [[null "blue"]];
-            w = 6;
+            w = 12;
           })
           (stat {
             title = "Postgres connections";
             expr = "sum(pg_stat_database_numbackends)";
             colorMode = "value";
             thresholds = steps [[null "blue"]];
-            w = 6;
-          })
-          (stat {
-            title = "Hydra building";
-            expr = "hydraqueuerunner_steps_building";
-            colorMode = "value";
-            thresholds = steps [[null "blue"]];
-            w = 6;
-          })
-          (stat {
-            title = "Hydra queue";
-            expr = "hydraqueuerunner_steps_runnable + hydraqueuerunner_steps_waiting";
-            colorMode = "value";
-            thresholds = steps [[null "blue"]];
-            w = 6;
+            w = 12;
           })
         ]
         [

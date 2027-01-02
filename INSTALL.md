@@ -144,6 +144,8 @@ nixos-install --flake /mnt/home/$USER/.nix-config#$HOST \
 
 Notes:
 
+- The cache only answers on the LAN and the tailnet. Anywhere else, leave out both
+  `--option` lines.
 - Flake support is handled by `nixos-install` itself, no need to enable
   experimental features first. If your ISO is old and complains, prefix with
   `NIX_CONFIG="experimental-features = nix-command flakes"`.

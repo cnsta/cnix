@@ -122,23 +122,19 @@
     };
 
     hydra = {
-      hosts = "s";
+      hosts = "j";
       enable = true;
       port = 3000;
-      io = {
-        writeBandwidthMax = "100M";
-        writeIOPSMax = "10000";
-      };
       dashboard = {
         category = "Dev";
       };
     };
 
     harmonia = {
-      hosts = "s";
+      hosts = "j";
       enable = true;
       subdomain = "cache";
-      exposure = "tunnel";
+      exposure = "tailscale";
       port = 5000;
     };
 

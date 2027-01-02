@@ -38,14 +38,14 @@
     nix = {
       enable = true;
       cpuWeight = 30;
-      cpuQuota = "2400%";
-      memoryHigh = "32G";
-      memoryMax = "40G";
-      maxJobs = 4;
-      cores = 6;
+      cpuQuota = "4000%";
+      memoryHigh = "64G";
+      memoryMax = "80G";
+      maxJobs = 6;
+      cores = 8;
       buildDevice = "/dev/nvme0n1";
-      ioWriteBandwidthMax = "200M";
-      ioWriteIOPSMax = "20000";
+      ioWriteBandwidthMax = "1G";
+      ioWriteIOPSMax = "100000";
     };
 
     peripherals = {

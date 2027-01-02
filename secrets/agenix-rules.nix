@@ -66,7 +66,6 @@ let
     "minifluxEnvironment.age".publicKeys = sobotka;
     "minifluxPgPwd.age".publicKeys = sobotka;
     "ntfyEnvironment.age".publicKeys = sobotka;
-    "harmoniaSignKey.age".publicKeys = sobotka;
     "headscaleOidc.age".publicKeys = sobotka;
     "headplaneEnv.age".publicKeys = sobotka;
     "jellyfinEnvironment.age".publicKeys = sobotka;
@@ -85,6 +84,9 @@ let
     "sobotkaBackup.age".publicKeys = sobotka ++ jimmy;
     "technitiumAdmin.age".publicKeys = sobotka ++ jimmy;
     "traefikEnv.age".publicKeys = sobotka ++ jimmy;
+
+    # jimmy-specific
+    "harmoniaSignKey.age".publicKeys = jimmy;
 
     # toothpc-specific
     "toothpcSmbCredentials.age".publicKeys = toothpc;

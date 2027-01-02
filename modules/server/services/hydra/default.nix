@@ -9,7 +9,7 @@
   cfg = config.cnix.server.services.${unit};
   domain = clib.server.mkFullDomain config cfg;
   qr = config.services.hydra.queueRunner;
-  buildDevice = config.cnix.settings.nix.buildDevice;
+  inherit (config.cnix.settings.nix) buildDevice maxJobs;
 in {
   # Hydra-only fields on the service submodule; values live in modules.nix.
   options.cnix.server.services = lib.mkOption {
@@ -57,8 +57,17 @@ in {
     };
 
     systemd = {
-      services.hydra-evaluator = {
-        serviceConfig = {
+      services = {
+        # postgres-setup creates the database, hydra-init fails if it tries too
+        hydra-init = {
+          after = ["postgres-setup.service"];
+          requires = ["postgres-setup.service"];
+          preStart = lib.mkBefore ''
+            mkdir -p /var/lib/hydra
+            touch /var/lib/hydra/.db-created
+          '';
+        };
+        hydra-evaluator.serviceConfig = {
           MemoryHigh = "8G";
           MemoryMax = "12G";
           CPUWeight = 30;
@@ -109,7 +118,10 @@ in {
           "x86_64-linux"
           "i686-linux"
         ];
-        maxJobs = 4;
+        maxJobs =
+          if maxJobs != null
+          then maxJobs
+          else 4;
         supportedFeatures = [
           "kvm"
           "big-parallel"

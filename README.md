@@ -32,7 +32,7 @@ Some tools and apps I use:
 ## Hosts
 
 - **bunk**: Thinkpad, L13 or thereabouts.
-- **jimmy**: Homelab server. EPYC 7402P.
+- **jimmy**: Homelab server. EPYC 7402P. Runs Hydra and the Nix cache.
 - **kima**: Main desktop. 9950X, 6950 XT.
 - **sobotka**: Homelab server. 3950X, Intel B580.
 - **toothpc**: Brother's desktop. Intel CPU, Nvidia GPU.
